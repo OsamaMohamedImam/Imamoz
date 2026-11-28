@@ -234,6 +234,18 @@ html body .lg-seg>button[class]:hover:not(:disabled):not(.lg-on){background-colo
 html body .lg-seg>button[class]:active:not(:disabled){transform:scale(.95)!important}
 @media (prefers-reduced-motion:reduce){html body button,.lg-seg,.lg-seg::before{transition:none!important}html body button:active:not(:disabled){transform:none!important}}
 </style>
+<style id="v10-1-compact-fix">
+/* v10.1: small buttons stay small and sit inside their field */
+@media (min-width:0px){
+html body button:not([class*="px-"]):not([class*="py-"]):not(.rate-btn){min-height:30px!important;padding:4px 12px!important;line-height:1.2;border-radius:999px!important;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:auto;flex:none}
+html body button.absolute:not([class*="py-"]){top:50%!important;bottom:auto!important;margin-top:-15px;height:30px;min-height:30px!important;padding:0 12px!important;right:8px!important;transform:none}
+html body button.absolute:not([class*="py-"]):active:not(:disabled){transform:scale(.94)!important}
+html body .relative>input[id^="cfg-"][type="password"],html body .relative>input[id^="cfg-"][type="text"]{padding-right:74px}
+html body button[class*="py-1"]:not([class*="py-10"]):not(.rate-btn):not(.lg-seg>button){min-height:32px!important}
+html body button[class*="py-1"]:not([class*="py-10"]):not(.rate-btn):not(.lg-seg>button) svg{flex:none}
+html body select{text-overflow:ellipsis;padding-left:12px!important;padding-right:30px!important}
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-teal-500/30 selection:text-teal-100">
 
