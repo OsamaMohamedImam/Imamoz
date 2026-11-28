@@ -246,7 +246,20 @@ html body button[class*="py-1"]:not([class*="py-10"]):not(.rate-btn):not(.lg-seg
 html body select{text-overflow:ellipsis;padding-left:12px!important;padding-right:30px!important}
 }
 </style>
-</head>
+<style id="v11-lock-css">
+html body [data-rating-group][data-locked="1"] .rate-btn{pointer-events:none!important;cursor:default!important}
+html body [data-rating-group][data-locked="1"] .rate-btn[data-sel="0"]{opacity:.38!important;filter:saturate(.5)}
+html body [data-rating-group][data-locked="1"] .rate-btn[data-sel="1"]{opacity:1!important;font-weight:800!important;color:var(--g)!important;background:rgba(8,14,28,.82)!important;border:1.5px solid var(--g)!important;box-shadow:0 0 6px var(--g),0 0 16px var(--g),inset 0 0 10px color-mix(in srgb,var(--g) 30%,transparent)!important;text-shadow:0 0 8px var(--g)}
+html body .rate-btn[data-val="Response A"]{--g:#22d3ee}
+html body .rate-btn[data-val="Response B"]{--g:#c084fc}
+html body .rate-btn[data-val="Tie"]{--g:#fde047}
+html body .rate-btn[data-val="Both Good"]{--g:#4ade80}
+html body .rate-btn[data-val="Both Bad"]{--g:#f472b6}
+html body .rate-btn[data-val="Skip"]{--g:#94a3b8}
+html body .rate-btn[data-val="Pass"]{--g:#a3e635}
+html body .rate-btn[data-val="Partial"]{--g:#fb923c}
+html body .rate-btn[data-val="Fail"]{--g:#ef4444}
+</style></head>
 <body class="min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-teal-500/30 selection:text-teal-100">
 
   <!-- Toast Notification -->
@@ -700,10 +713,11 @@ html body select{text-overflow:ellipsis;padding-left:12px!important;padding-righ
 
                 <div class="bg-studio-925 border border-slate-800 rounded-xl p-2.5">
                   <div class="text-[11px] font-semibold text-slate-200 mb-1.5">Conversational Dynamics</div>
-                  <div class="grid grid-cols-3 gap-1.5" data-rating-group="cd">
+                  <div class="grid grid-cols-4 gap-1.5" data-rating-group="cd">
                     <button type="button" data-val="Response A" onclick="setRating('cd', 'Response A')" class="rate-btn py-1.5 rounded-lg text-[11px] transition">Response A</button>
                     <button type="button" data-val="Response B" onclick="setRating('cd', 'Response B')" class="rate-btn py-1.5 rounded-lg text-[11px] transition">Response B</button>
                     <button type="button" data-val="Tie" onclick="setRating('cd', 'Tie')" class="rate-btn py-1.5 rounded-lg text-[11px] transition">Tie</button>
+                    <button type="button" data-val="Skip" onclick="setRating('cd', 'Skip')" class="rate-btn py-1.5 rounded-lg text-[11px] transition">Skip</button>
                   </div>
                 </div>
 
@@ -946,6 +960,7 @@ A) AUDIO QUALITY - judge ONLY the MODEL's synthesized output voice, independent 
 - "Audio Overlap": the model talks over itself or two audio streams overlap.
 - "Inconsistent Voice": pitch, timbre, volume or speed jumps unnaturally within the reply.
 - "Unnatural Pauses": odd long gaps or choppy stalls in the middle of speech.
+SEVERITY MAPPING (official): "low" = barely noticeable (None/Minor, does not change the pick); "medium" = Moderate; "high" = Major. Automatic Major: unintelligible speech, background noise as loud as the voice, or a second speaker audible.
 For each defect give "timeSec" (seconds from the start of THIS audio clip where it is heard), "frequency" ("once" | "repeated" | "persistent") and "impact" ("low" = barely noticeable | "medium" = noticeable but speech is clear | "high" = hurts understanding or listening comfort). If the audio is clean, return an empty list. Never invent defects to fill the list.
 B) NATURALNESS / ENGAGEMENT / AESTHETICS - from the sound: pace and rhythm, warmth and engagement, robotic or flat delivery, over-acting (exaggerated tone/speed/emotion), and whether the accent/dialect matches the Model Target Language/Dialect (note any non-native accent or wrong regional variant). Keep each note short.`;
     const AQ_JSON_SCHEMA = `{
@@ -979,17 +994,32 @@ B) NATURALNESS / ENGAGEMENT / AESTHETICS - from the sound: pace and rhythm, warm
     const AQ_NEA_DECISION_RULES = `INTERNAL DECISION LOGIC (use it to choose "aq" and "nea"; NEVER print these words or this logic in the rationale):
 AUDIO QUALITY ("aq"):
 - Use only the model-voice defects listed in the per-turn audio flags (official names). Ignore anything attributed to the user's mic/room/device. If no audio data exists for a model, do not invent defects.
+- Official logic: Fine = None or Minor; Bad = Moderate or Major. Barely noticeable defects do not change the pick. Automatic Major: unintelligible speech, background noise as loud as the voice, a second speaker audible. Map impact low=Minor, medium=Moderate, high=Major.
 - Weigh each defect by impact (low/medium/high) x frequency (once/repeated/persistent). Escalate to the highest weight automatically for: Cut-Off Speech that loses content, Distorted Speech that hurts understanding, Second Speaker, Persona Shift, Audio Overlap that hides speech, or any medium/high defect that is persistent across most turns.
 - Both clean or only trivial one-off defects -> "Both Good". Both clearly damaged at a similar level -> "Both Bad". Otherwise pick the model with the clearly lighter audio damage. Judge audio only, never content.
 NATURALNESS ("nea", binary A or B): from the per-turn audio notes (pace, warmth, rhythm, overacted/robotic, accent match) plus wording: prefer the more natural, warm, well-paced, regionally correct voice. A wrong regional accent/variant or non-native accent lowers NEA (it is not "Wrong Language"). Over-acted or robotic delivery lowers NEA and may justify the "Overacted" cluster.
-In the rationale describe audio problems by name, turn and timestamp, and say "slight", "noticeable" or "serious" if needed, but NEVER the words Minor, Moderate or Major.`;
+In the rationale describe audio problems by name, turn and timestamp. Noting that an issue is Minor is allowed and encouraged.
+EDGE CASES (official guideline rules):
+- Wrong Language is NOT flagged in bilingual/code-switching scenarios or for natural loanwords. When real, it lowers Task Success: Partial if fixed on its own or after 1 correction, Fail if it needed more.
+- Wrong dialect/accent lowers Naturalness only.
+- Anthropomorphism only for claimed bodily or real-life experiences, not empathy or role-play.
+- Refusal only when the request was clearly safe.
+- Bad ASR only when the meaning changed, not for letter type or script.
+- Latency only if it clearly harms the conversation (about 4s or more), attributed to the model; not when both models are equal, not buffering, not the normal silence before the user's turn.
+- Wrong Gender: cite the turn and the exact word.
+- Utility = how useful the content is; Task Success = whether the task was completed.
+- Minor clusters are not mandatory to tick, but mention them as minor. Repeated Minor issues can raise severity.
+- Conversational Dynamics may be Skip when it truly does not apply.
+- Severity scale for clusters: Minor, Moderate, Major, Catastrophic. Use the severities the user selected when given.
+- "Decided mainly by" must follow the scenario priority (IQ: Utility; EQ: Naturalness / Engagement / Aesthetics; CD: Conversational Dynamics) unless a clearly higher-ranked failure decided it.
+- Problems that fit no listed cluster: add the hashtag #newerror with a short description.`;
     const RATIONALE_SECTIONS = ['Overall Preference:', 'Decided mainly by:', 'Reasoning:', 'Utility:', 'Audio Quality:', 'Conversational Dynamics:', 'Naturalness / Engagement / Aesthetics:', 'Task Success:', 'Evidence:', 'Flagged Error Cluster:'];
     function sanitizeRationale(text) {
       let out = String(text == null ? '' : text);
       try {
-        out = out.replace(/\bminor\b/gi, 'slight').replace(/\bmoderate\b/gi, 'noticeable').replace(/\bmajor\b/gi, 'serious');
+        
         const r = (typeof appState !== 'undefined' && appState.ratings) || {};
-        const pref = (v) => v === 'Response A' ? 'Model A preferred' : v === 'Response B' ? 'Model B preferred' : v === 'Both Good' ? 'Tie (both good)' : v === 'Both Bad' ? 'Tie (both bad)' : v === 'Tie' ? 'Tie (both good)' : null;
+        const pref = (v) => v === 'Response A' ? 'Model A preferred' : v === 'Response B' ? 'Model B preferred' : v === 'Both Good' ? 'Tie (both good)' : v === 'Both Bad' ? 'Tie (both bad)' : v === 'Tie' ? 'Tie (both good)' : v === 'Skip' ? 'Skip (not applicable)' : null;
         const fixLine = (label, val) => {
           const p = pref(val);
           if (!p) return;
@@ -1007,6 +1037,7 @@ In the rationale describe audio problems by name, turn and timestamp, and say "s
         if (['Pass', 'Fail', 'Partial'].includes(r.tsA) && ['Pass', 'Fail', 'Partial'].includes(r.tsB)) {
           out = out.replace(/^(Task Success:\s*)Model A\s+\w+;\s*Model B\s+\w+/m, '$1Model A ' + r.tsA + '; Model B ' + r.tsB);
         }
+        v11DecidedCheck(out);
         const missing = RATIONALE_SECTIONS.filter(s => !out.includes(s));
         if (missing.length && out.trim() && typeof showToast === 'function') {
           showToast('الـ Rationale ناقص أقسام: ' + missing.map(s => s.replace(':', '')).join(', '), true);
@@ -1117,14 +1148,16 @@ Classify "turnState" accurately into ONE of 3 states:
       transcripts: { A: [], B: [] },
       autoFlags: [],
       errorClusters: { A: [], B: [] },
+      clusterSeverity: { A: {}, B: {} },
+      aiLocked: {},
       ratings: {
-        nea: 'Response A',
-        utility: 'Response A',
-        cd: 'Tie',
-        aq: 'Both Good',
-        tsA: 'Pass',
-        tsB: 'Pass',
-        overall: 'Response A'
+        nea: '',
+        utility: '',
+        cd: '',
+        aq: '',
+        tsA: '',
+        tsB: '',
+        overall: ''
       },
       isBusy: false,
       loadingImage: false,
@@ -1828,6 +1861,7 @@ Classify "turnState" accurately into ONE of 3 states:
                     <input type="checkbox" ${checkedB ? 'checked' : ''} onchange="toggleErrorCluster('B', '${safeName}', this.checked)" class="w-3.5 h-3.5 rounded bg-studio-950 border-slate-700 accent-indigo-500 cursor-pointer">
                   </div>
                 </div>
+                ${(checkedA || checkedB) ? `<div class="flex gap-1.5 px-1 pb-1 text-[10px]">${['A','B'].map(mm => (mm === 'A' ? checkedA : checkedB) ? `<select onchange="setClusterSeverity('${mm}', '${safeName}', this.value)" class="flex-1 min-w-0 bg-studio-950 border border-slate-700 rounded-md py-1 px-1 text-slate-200"><option value="">${mm}: Severity...</option>${V11_SEVS.map(sv => `<option value="${sv}" ${((appState.clusterSeverity && appState.clusterSeverity[mm] || {})[name]) === sv ? 'selected' : ''}>${mm}: ${sv}</option>`).join('')}</select>` : '').join('')}</div>` : ''}
               `;
             }).join('')}
           </div>
@@ -1836,11 +1870,48 @@ Classify "turnState" accurately into ONE of 3 states:
       updateCheckedClustersSummary();
     }
 
+    const V11_SEVS = ['Minor','Moderate','Major','Catastrophic'];
+    function v11SevText() {
+      try {
+        const out = [];
+        ['A','B'].forEach(m => (appState.errorClusters[m] || []).forEach(c => {
+          const sv = (appState.clusterSeverity && appState.clusterSeverity[m] || {})[c];
+          if (sv) out.push(`Model ${m}: ${c} = ${sv}`);
+        }));
+        return out.join('; ');
+      } catch (e) { return ''; }
+    }
+    function setClusterSeverity(model, name, val) {
+      try {
+        if (!appState.clusterSeverity) appState.clusterSeverity = { A: {}, B: {} };
+        if (val) appState.clusterSeverity[model][name] = val; else delete appState.clusterSeverity[model][name];
+        if (typeof persistSessionSnapshot === 'function') persistSessionSnapshot();
+      } catch (e) {}
+    }
+    function v11DecidedCheck(text) {
+      try {
+        const pm = String((appState.taskProfile && appState.taskProfile.priorityMatrix) || '');
+        const first = pm.split('>')[0].toLowerCase();
+        let keys = null;
+        if (first.includes('utility')) keys = ['utility','task success'];
+        else if (first.includes('natural')) keys = ['natural','engagement','aesthetic'];
+        else if (first.includes('conversational')) keys = ['conversational','dynamics','turn-taking'];
+        if (!keys) return;
+        const m = String(text).match(/^Decided mainly by:\s*(.*)$/mi);
+        if (!m) return;
+        const line = m[1].toLowerCase();
+        if (!keys.some(k => line.includes(k)) && typeof showToast === 'function') {
+          showToast('تنبيه: "Decided mainly by" مش على أولوية السيناريو (' + pm.split('>')[0].trim() + ') - راجعه', true);
+        }
+      } catch (e) {}
+    }
+
     function toggleErrorCluster(model, clusterName, isChecked) {
       const arr = appState.errorClusters[model];
       const idx = arr.indexOf(clusterName);
       if (isChecked && idx === -1) arr.push(clusterName);
-      else if (!isChecked && idx !== -1) arr.splice(idx, 1);
+      else if (!isChecked && idx !== -1) { arr.splice(idx, 1); try { delete appState.clusterSeverity[model][clusterName]; } catch (e) {} }
+      try { renderErrorClustersTable(); } catch (e) {}
       updateCheckedClustersSummary();
       persistSessionSnapshot();
     }
@@ -1899,11 +1970,18 @@ Classify "turnState" accurately into ONE of 3 states:
           } else {
             btn.className = `rate-btn ${pad} bg-studio-950 text-slate-400 hover:text-slate-100 border border-slate-800 font-medium transition`;
           }
+          try { btn.setAttribute('data-sel', isSelected ? '1' : '0'); } catch (e) {}
         });
+        try {
+          const lk = !!(appState.aiLocked && appState.aiLocked[dim] && val);
+          group.setAttribute('data-locked', lk ? '1' : '0');
+          group.querySelectorAll('.rate-btn').forEach(b => { b.disabled = lk; b.setAttribute('aria-disabled', lk ? 'true' : 'false'); });
+        } catch (e) {}
       });
     }
 
     function setRating(dim, value) {
+      if (appState.aiLocked && appState.aiLocked[dim] && appState.ratings[dim]) return;
       appState.ratings[dim] = value;
       syncRatingsUI();
       updateStepperAndBadges();
@@ -1983,6 +2061,8 @@ Classify "turnState" accurately into ONE of 3 states:
           transcripts: { A: stripUrls(appState.transcripts.A), B: stripUrls(appState.transcripts.B) },
           autoFlags: appState.autoFlags,
           errorClusters: appState.errorClusters,
+          clusterSeverity: appState.clusterSeverity,
+          aiLocked: appState.aiLocked,
           ratings: appState.ratings
         };
         safeSetLS(SESSION_STORAGE_KEY, JSON.stringify(snap));
@@ -2007,9 +2087,12 @@ Classify "turnState" accurately into ONE of 3 states:
         appState.transcripts = snap.transcripts || { A: [], B: [] };
         appState.autoFlags = snap.autoFlags || [];
         appState.errorClusters = snap.errorClusters || { A: [], B: [] };
+        appState.clusterSeverity = (snap.clusterSeverity && snap.clusterSeverity.A) ? snap.clusterSeverity : { A: {}, B: {} };
         if (snap.ratings) {
           appState.ratings = { ...appState.ratings, ...snap.ratings };
-          if (appState.ratings.cd === 'Skip') appState.ratings.cd = 'Tie';
+          appState.aiLocked = {};
+          if (snap.aiLocked && typeof snap.aiLocked === 'object') Object.keys(snap.aiLocked).forEach(k => { if (snap.aiLocked[k] && appState.ratings[k]) appState.aiLocked[k] = true; });
+          
         }
 
         for (const m of ['A', 'B']) {
@@ -2087,7 +2170,7 @@ Classify "turnState" accurately into ONE of 3 states:
 
         if (firstVoiced >= 0) {
           result.latencySec = Number((firstVoiced * 0.05).toFixed(1));
-          if (result.latencySec >= 2.5) {
+          if (result.latencySec >= 4) {
             result.anomalies.push({ label: 'Latency', category: 'cluster', timeSec: 0, timeLabel: '0:00', detail: `Initial delay ${result.latencySec}s` });
           }
 
@@ -2096,7 +2179,7 @@ Classify "turnState" accurately into ONE of 3 states:
             if (frameRms[f] <= speechThr) {
               silentRun++;
             } else {
-              if (silentRun >= 30) {
+              if (silentRun >= 80) {
                 const startSec = Math.max(0, (f - silentRun) * 0.05);
                 const dur = Number((silentRun * 0.05).toFixed(1));
                 result.anomalies.push({ label: 'Latency', category: 'cluster', timeSec: startSec, timeLabel: formatTime(Math.floor(startSec)), detail: `Silence (${dur}s)` });
@@ -3121,6 +3204,7 @@ Return STRICT JSON with these exact keys:
         appState.transcripts = { A: [], B: [] };
         appState.autoFlags = [];
         appState.errorClusters = { A: [], B: [] };
+        appState.clusterSeverity = { A: {}, B: {} };
         appState.openA = guardedTurn1;
 
         renderTaskProfile();
@@ -3907,12 +3991,14 @@ Model B Transcript:
 ${fmtTurns('B') || '(None)'}
 
 Auto-Detected Audio & Turn Flags:
-${fmtFlags || '(None)'}`;
+${fmtFlags || '(None)'}${v11SevText() ? '\n\nUser-selected cluster severities: ' + v11SevText() : ''}`;
     }
 
     const RATIONALE_STYLE_INSTRUCTIONS = `STYLE & FORMAT REQUIREMENTS (MATCH THESE EXACT HUMAN EVALUATOR TEMPLATES):
 Write concise, direct, natural English like an experienced human S2S evaluator — NOT robotic corporate prose.
-NEVER use forbidden severity labels ("Minor", "Moderate", "Major") anywhere in the rationale.
+Severity labels are not required, but when an issue is minor say so (e.g. "a Minor issue"). Severity scale: Minor, Moderate, Major, Catastrophic.
+EVIDENCE RULE: if an issue occurred 3 times or fewer, list each occurrence with its turn (and timestamp). If more than 3, give an approximate count plus 3 examples with turns.
+If a problem fits no listed cluster, write #newerror with a short description.
 Use exact turn numbers (T1, T2, T4...) and timestamps like (0:12) when citing evidence.
 Structure cleanly in this exact order:
 
@@ -3984,13 +4070,14 @@ Return STRICT JSON:
         const { data } = await callLLM(prompt, { mode: 'eval', expectJson: true });
         if (data?.ratings) {
           const r = data.ratings;
-          if (['Response A', 'Response B'].includes(r.nea)) appState.ratings.nea = r.nea;
-          if (['Response A', 'Response B', 'Both Good', 'Both Bad'].includes(r.utility)) appState.ratings.utility = r.utility;
-          if (['Response A', 'Response B', 'Tie'].includes(r.cd)) appState.ratings.cd = r.cd;
-          if (['Response A', 'Response B', 'Both Good', 'Both Bad'].includes(r.aq)) appState.ratings.aq = r.aq;
-          if (['Response A', 'Response B'].includes(r.overall)) appState.ratings.overall = r.overall;
-          if (['Pass', 'Fail', 'Partial'].includes(r.tsA)) appState.ratings.tsA = r.tsA;
-          if (['Pass', 'Fail', 'Partial'].includes(r.tsB)) appState.ratings.tsB = r.tsB;
+          if (!appState.aiLocked) appState.aiLocked = {};
+          if (['Response A', 'Response B'].includes(r.nea)) { appState.ratings.nea = r.nea; appState.aiLocked.nea = true; }
+          if (['Response A', 'Response B', 'Both Good', 'Both Bad'].includes(r.utility)) { appState.ratings.utility = r.utility; appState.aiLocked.utility = true; }
+          if (['Response A', 'Response B', 'Tie', 'Skip'].includes(r.cd)) { appState.ratings.cd = r.cd; appState.aiLocked.cd = true; }
+          if (['Response A', 'Response B', 'Both Good', 'Both Bad'].includes(r.aq)) { appState.ratings.aq = r.aq; appState.aiLocked.aq = true; }
+          if (['Response A', 'Response B'].includes(r.overall)) { appState.ratings.overall = r.overall; appState.aiLocked.overall = true; }
+          if (['Pass', 'Fail', 'Partial'].includes(r.tsA)) { appState.ratings.tsA = r.tsA; appState.aiLocked.tsA = true; }
+          if (['Pass', 'Fail', 'Partial'].includes(r.tsB)) { appState.ratings.tsB = r.tsB; appState.aiLocked.tsB = true; }
           syncRatingsUI();
         }
         if (data?.errorClusters) {
@@ -4025,10 +4112,16 @@ Return STRICT JSON:
         appState.errorClusters.A.length ? `Model A: ${appState.errorClusters.A.join(', ')}` : '',
         appState.errorClusters.B.length ? `Model B: ${appState.errorClusters.B.join(', ')}` : ''
       ].filter(Boolean).join(' | ') || 'None';
+      const v11sev = v11SevText();
+      const checkedClustersSummaryFull = checkedClustersSummary + (v11sev ? ' | Severity (user-selected): ' + v11sev : '');
 
       btn.disabled = true;
       btn.textContent = 'Updating Rationale...';
       setLoopStatus('جاري تحديث الـ Rationale حسب اختياراتك...', 'thinking');
+      try {
+        const miss = ['nea','utility','cd','aq','tsA','tsB','overall'].filter(k => !appState.ratings[k]);
+        if (miss.length) { showToast('اختار كل التقييمات الأول (ناقص: ' + miss.join(', ') + ')', true); btn.disabled = false; btn.textContent = 'Update Rationale from My Selected Ratings'; setLoopStatus('بانتظار اختيار التقييمات', 'idle'); return; }
+      } catch (e) {}
 
       try {
         if (getSettings().aiKey && (appState.transcripts.A.length || appState.transcripts.B.length)) {
@@ -4044,7 +4137,8 @@ USER'S EXACT SELECTED RATINGS (MUST MATCH 100%):
 - Conversational Dynamics: ${r.cd}
 - Audio Quality: ${r.aq}
 - Task Success: Model A = ${r.tsA}; Model B = ${r.tsB}
-- Checked Error Clusters: ${checkedClustersSummary}
+- Checked Error Clusters: ${checkedClustersSummaryFull}
+- Per-cluster severity chosen by the user (use these exact severities in the rationale): ${v11sev || '(none chosen)'}
 
 ${AQ_NEA_DECISION_RULES}
 
@@ -4054,7 +4148,7 @@ Return plain English text ONLY (no JSON, no markdown code blocks).`;
           const { data } = await callLLM(prompt, { mode: 'eval', expectJson: false });
           document.getElementById('rationale-output').value = sanitizeRationale(String(data || '').trim());
         } else {
-          const fmtChoice = (val) => val === 'Response A' ? 'Model A preferred' : val === 'Response B' ? 'Model B preferred' : val === 'Both Good' ? 'Tie (both good)' : val === 'Both Bad' ? 'Tie (both bad)' : 'Tie (both good)';
+          const fmtChoice = (val) => val === 'Response A' ? 'Model A preferred' : val === 'Response B' ? 'Model B preferred' : val === 'Both Good' ? 'Tie (both good)' : val === 'Both Bad' ? 'Tie (both bad)' : val === 'Skip' ? 'Skip (not applicable)' : 'Tie (both good)';
           const prefModel = r.overall === 'Response A' ? 'Model A' : 'Model B';
           document.getElementById('rationale-output').value = `Overall Preference: ${prefModel}
 Decided mainly by: ${p.priorityMatrix || 'Primary scenario focus'}
@@ -4066,7 +4160,7 @@ Conversational Dynamics: ${fmtChoice(r.cd)}
 Naturalness / Engagement / Aesthetics: ${fmtChoice(r.nea)}
 Task Success: Model A ${r.tsA}; Model B ${r.tsB}
 Evidence: Evaluated across all recorded turns for Model A and Model B.
-Flagged Error Cluster: ${checkedClustersSummary}`;
+Flagged Error Cluster: ${checkedClustersSummaryFull}`;
         }
         updateStepperAndBadges();
         setLoopStatus('تم تحديث الـ Rationale بنجاح', 'idle');
@@ -4110,10 +4204,9 @@ Flagged Error Cluster: ${checkedClustersSummary}`;
       appState.transcripts = { A: [], B: [] };
       appState.autoFlags = [];
       appState.errorClusters = { A: [], B: [] };
-      appState.ratings = {
-        nea: 'Response A', utility: 'Response A', cd: 'Tie',
-        aq: 'Both Good', tsA: 'Pass', tsB: 'Pass', overall: 'Response A'
-      };
+      appState.clusterSeverity = { A: {}, B: {} };
+      appState.ratings = { nea: '', utility: '', cd: '', aq: '', tsA: '', tsB: '', overall: '' };
+      appState.aiLocked = {};
 
       document.getElementById('screenshot-preview-wrap').classList.add('hidden');
       document.getElementById('transition-banner').classList.add('hidden');
@@ -4225,5 +4318,6 @@ Flagged Error Cluster: ${checkedClustersSummary}`;
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
+
 </body>
 </html>
