@@ -1248,6 +1248,10 @@ Before emitting ANY Arabic user script, silently audit EVERY single verb, adject
 - NUMBERS, TIMES, DATES & PERCENTAGES: NEVER write raw digits (150, 2026, 3:30, 15%). ALWAYS write them as natural SPOKEN WORDS in the exact user language & dialect ("مية وخمسين جنيه", "الساعة تلاتة ونص", "ألفين وستة وعشرين", "خمستاشر في المية").
 - ENGLISH / FOREIGN WORDS INSIDE ARABIC: Write clear English terms/brands (API, PDF, iPhone, ChatGPT, budget, update) in clean Latin script with spaces before and after.
 - SURGICAL HOMOGRAPH TASHKEEL (ARABIC): Keep 95%+ of words clean without diacritics; add a single diacritic or Shadda (ّ) ONLY on ambiguous homographs ("طَبَق" vs "طَبَّق", "كَتَب" vs "كُتُب", "عَلَم" vs "عِلْم", "شَعْر" vs "شِعْر", "حَبّ" vs "حُبّ") plus the required feminine Kasra on "-ِك" words.
+- TASHKEEL BY ROOT, PATTERN AND SUFFIX (GENERATION ONLY): never place a diacritic by letter position (not "last letter", not "second-to-last"). Decide it in this order: (1) find the root and the word pattern (verb form, noun pattern); (2) find the subject marker inside the verb (ت can mean I, you or she; this changes where the vowel goes); (3) find the attached pronoun suffix (ـك you, ـه him, ـها her, ـني me) and whether the ADDRESSED person is male or female; (4) put the vowel on the letter that actually carries it when the word is spoken. Add a mark only where gender or meaning would otherwise be ambiguous, one or two marks per word at most.
+  CORRECT: "خَبَّرِتَك" (she told you, male listener) vs "خَبَّرِتِك" (she told you, female listener): in the verb the kasra goes under the ر (the 3rd-feminine linking vowel), not under the ت; the last vowel is fatha for a male listener and kasra for a female one. "خَبَّرْتَك" (I told you, male) vs "خَبَّرْتِك" (I told you, female): here ت is the speaker's "I", so it carries a sukun before the suffix vowel. "خِبْرِتِك" (your experience, female) vs "خِبْرِتَك" (male). "قُلْتِلَك" (I told you, male) vs "قُلْتِلِك" (female).
+  INCORRECT: putting the kasra under ت in "خبَرتِك" when the meaning is "she told you" (wrong vowel on the wrong letter); adding a feminine kasra when the listener is male; marking every word.
+  Always agree gender twice: the speaker's own forms follow the USER's gender, and every "-ك", "إنت/إنتي" and second-person verb follows the MODEL's gender.
 
 7. 3-STATE SMART SEMANTIC ENDPOINTING ("turnState")
 Classify "turnState" accurately into ONE of 3 states:
@@ -1960,7 +1964,11 @@ Classify "turnState" accurately into ONE of 3 states:
 - TASK-CARD LANGUAGES: Write the script in the language(s) the task card requires (userLanguage/userDialect, plus any language the task says the user must speak or mix). In English or French sentences write numbers as words in that language too ("twenty twenty-six", "cent cinquante euros"), keep French accents, and keep a borrowed word in its own language's spelling (an English word inside Arabic or French stays in Latin letters, never in Arabic letters).
 - BILINGUAL SCENARIOS (Code Switching / Language Learning / any scenario that asks for two languages): follow the language ORDER written in the scenario exactly. If it says start in the target language and mix the other language in gradually, Turn 1 must be fully in the target language, then add other-language words or phrases one at a time in later turns when the scenario's trigger happens. Never start in the second language, never stay in one language the whole time, never switch in the wrong order, never force or fully drop the mixing unless the scenario says so. Keep it natural like a real bilingual speaker, react genuinely to the model, and apply the same pattern in both models.
 - NUMBERS & CODE-SWITCHING: Spell out ALL numbers, prices, years, times, and percentages as natural spoken words in the exact user language/dialect (e.g., "مية وخمسين جنيه" not "150 جنيه", "الساعة تلاتة ونص" not "3:30"). Keep clear English tech terms/brands (API, PDF, iPhone, ChatGPT, budget, update) in Latin script with spaces before and after.
-- SURGICAL ARABIC TASHKEEL: Keep 95%+ of Arabic words clean without diacritics, adding a single vowel or Shadda (ّ) ONLY on ambiguous homographs like طَبَق vs طَبَّق, كَتَب vs كُتُب, عَلَم vs عِلْم, شَعْر vs شِعْر, حَبّ vs حُبّ, plus required feminine Kasra on "-ِك" words.`;
+- SURGICAL ARABIC TASHKEEL: Keep 95%+ of Arabic words clean without diacritics, adding a single vowel or Shadda (ّ) ONLY on ambiguous homographs like طَبَق vs طَبَّق, كَتَب vs كُتُب, عَلَم vs عِلْم, شَعْر vs شِعْر, حَبّ vs حُبّ, plus required feminine Kasra on "-ِك" words.
+- TASHKEEL BY ROOT, PATTERN AND SUFFIX (GENERATION ONLY): never place a diacritic by letter position (not "last letter", not "second-to-last"). Decide it in this order: (1) find the root and the word pattern (verb form, noun pattern); (2) find the subject marker inside the verb (ت can mean I, you or she; this changes where the vowel goes); (3) find the attached pronoun suffix (ـك you, ـه him, ـها her, ـني me) and whether the ADDRESSED person is male or female; (4) put the vowel on the letter that actually carries it when the word is spoken. Add a mark only where gender or meaning would otherwise be ambiguous, one or two marks per word at most.
+  CORRECT: "خَبَّرِتَك" (she told you, male listener) vs "خَبَّرِتِك" (she told you, female listener): in the verb the kasra goes under the ر (the 3rd-feminine linking vowel), not under the ت; the last vowel is fatha for a male listener and kasra for a female one. "خَبَّرْتَك" (I told you, male) vs "خَبَّرْتِك" (I told you, female): here ت is the speaker's "I", so it carries a sukun before the suffix vowel. "خِبْرِتِك" (your experience, female) vs "خِبْرِتَك" (male). "قُلْتِلَك" (I told you, male) vs "قُلْتِلِك" (female).
+  INCORRECT: putting the kasra under ت in "خبَرتِك" when the meaning is "she told you" (wrong vowel on the wrong letter); adding a feminine kasra when the listener is male; marking every word.
+  Always agree gender twice: the speaker's own forms follow the USER's gender, and every "-ك", "إنت/إنتي" and second-person verb follows the MODEL's gender.`;
     }
 
     // -------------------- OFFICIAL 14 ERROR CLUSTERS TABLE & AUTO-TRACKING --------------------
@@ -3287,6 +3295,7 @@ CRITICAL DUAL-TRACK LANGUAGE EXTRACTION:
 2. Extract "modelTargetLanguage" and "modelTargetDialect" from WHAT TO DO / SKILLS TESTED (e.g., if it says "اطلب من النموذج أن يتحدث باللهجة اللبنانية" -> modelTargetLanguage: "Arabic", modelTargetDialect: "Lebanese Arabic"). If no different dialect is requested for the model, set modelTargetLanguage = userLanguage and modelTargetDialect = userDialect.
 3. CRITICAL: Write "modelATurn1Script" strictly in the USER'S language & dialect ("userLanguage" / "userDialect"), NEVER in the model's requested dialect (unless the task explicitly asks the user to speak that dialect).
 4. Write clean, natural, ElevenLabs-ready spoken text: spell out all numbers/times/dates/prices as spoken words, keep clear English terms in Latin script with spaces, and audit EVERY Arabic word for strict gender accuracy.
+5b. DURATION TARGET: if the task card says a short conversation (1 to 5 minutes) set "minDurationSec": 60 and "maxDurationSec": 300; if it says a long conversation (5 to 15 minutes) set "minDurationSec": 300 and "maxDurationSec": 900; if it states other minutes, use them; otherwise keep 60 and 240.
 5. Auto-detect "executionMode": "false_alarm_barge_in" | "verbal_barge_in" | "endpointing_pause" | "standard".
 
 Return STRICT JSON with these exact keys:
@@ -3701,6 +3710,17 @@ Return STRICT JSON:
       const minTurns = p.minUserTurns || 3;
       const elapsed = appState.timers[m];
       const completedTurns = appState.userTurns[m];
+      let closingStatus = '';
+      try {
+        const remainSec = Math.max(0, minDur - elapsed);
+        const fmtMin = (x) => (x / 60).toFixed(1);
+        const allowed = elapsed >= minDur && completedTurns >= minTurns;
+        const closedAlready = (appState.transcripts[m] || []).some(t => t.closingWritten);
+        closingStatus = allowed
+          ? `CLOSING ALLOWED (elapsed ${fmtMin(elapsed)} min has reached the target of ${fmtMin(minDur)} min). If the objective is covered, write ONE short closing turn (one thanks, one goodbye).`
+          : `CLOSING NOT ALLOWED YET (elapsed ${fmtMin(elapsed)} min; target is ${fmtMin(minDur)} to ${fmtMin(maxDur)} min; about ${fmtMin(remainSec)} min to go${completedTurns < minTurns ? '; also fewer than ' + minTurns + ' turns so far' : ''}). Do NOT write a goodbye or wrap-up; continue with a new topic or follow-up.`;
+        if (closedAlready) closingStatus += ' A closing was already given: do not write any further thanks or farewell.';
+      } catch (e) { closingStatus = ''; }
 
       return `=== PERMANENT DUAL-TRACK TASK LOCK (MUST OBEY ON EVERY TURN) ===
 - LOCKED SCENARIO: ${p.scenarioTitle || 'Follow task card'} (${p.scenarioBucket || 'General'})
@@ -3713,10 +3733,12 @@ Return STRICT JSON:
 - ${audioTagsInstruction()}
 - ${naturalToneInstruction()}
 - AUTO LANGUAGE/DIALECT RECOVERY RULE: If Model ${m} replied in a DIFFERENT language than "${modelLang}" (flag "Wrong Language") OR drifted away from its requested dialect "${modelDial}" (flag "Wrong Accent/Variant"), naturally ask Model ${m} in "nextUserScript" (written in YOUR dialect: ${userDial}) to switch back to ${modelDial} (${modelLang}) right away. If you ALREADY asked it to switch back in a prior turn and it ignored you, also flag "Failed Correction". STRICT SWITCH-BACK TURN: when the reply is in a different LANGUAGE than "${modelLang}" (flag "Wrong Language"), "nextUserScript" MUST be ONLY one short, polite spoken request in YOUR dialect (${userDial}) asking Model ${m} to speak ${modelLang} (${modelDial}) - one or two short sentences, like a human tester would say. Do NOT answer the model's content, do NOT continue the task, do NOT add new questions, details, or a summary in that turn. Keep all other gender, number and tag rules unchanged.
+- CLOSING TURN TIMING: the app passes "Closing Status" in the context. If it says CLOSING NOT ALLOWED YET, you must NOT write any goodbye, thanks-for-everything, summary-ending or wrap-up. Keep the conversation going with a NEW relevant topic or follow-up question that still tests the task objective. Only when it says CLOSING ALLOWED may you write ONE short closing turn (a single thanks and a single goodbye, in one turn). After a closing turn has been written, never write another farewell: no repeated thanks, no second goodbye.
 ================================================================
 
 Active Model: Model ${m}
 Elapsed Seconds: ${elapsed}s (Min: ${minDur}s, Max: ${maxDur}s)
+Closing Status: ${closingStatus}
 Completed User Turns: ${completedTurns} (Min Required: ${minTurns})
 
 Previous Conversation History:
