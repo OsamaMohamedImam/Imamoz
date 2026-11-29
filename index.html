@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="en" dir="ltr" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -274,70 +274,83 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:scale(.9
 @keyframes v12pop{from{opacity:0;transform:scale(.88) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes v12fade{to{opacity:1}}
 @keyframes v12bar{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
-</style><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<style id="v13-industrial">
-:root{--bg:#0f1318;--pn:#171e26;--ln:#2b3745;--tx:#e9eef4;--mu:#9aa7b6;--gr:#22e08a;--am:#ffb000;--cy:#35e0ff;--rd:#ff3b3b;--lg-edge:#2b3745;--lg-fill:#171e26}
-html body{background:var(--bg) linear-gradient(rgba(53,224,255,.045) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(53,224,255,.045) 1px,transparent 1px) 0 0/48px 48px!important;font-family:"IBM Plex Sans",system-ui,Arial,sans-serif!important;color:var(--tx)}
-html body h1,html body h2,html body h3,html body button,html body summary,html body .font-bold,html body .font-semibold{font-family:"Chakra Petch","IBM Plex Sans",system-ui,Arial,sans-serif}
-/* flowing side rails */
-body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:3px;z-index:5;pointer-events:none;background:linear-gradient(transparent,var(--am),transparent) 0 -140px/100% 140px no-repeat,#2b3745;box-shadow:0 0 10px rgba(255,176,0,.45);animation:v13rail 2.6s linear infinite}
-body::before{left:4px}body::after{right:4px}
-@keyframes v13rail{to{background-position:0 100vh,0 0}}
-/* panels */
-html body .stage-card,html body #live-status-hud{background:var(--pn)!important;border:1px solid var(--ln)!important;border-radius:6px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+</style><link media="all" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="v14-outlier">
+:root{--ink:#1a1c1e;--mut:#5a616e;--line:#e3e5e8;--or:#f96a12;--or2:#ba561d;--card:#ffffff;--lg-edge:#e3e5e8;--lg-fill:#ffffff;color-scheme:light}
+html body{background-color:#fbfbfb!important;background-image:radial-gradient(520px 420px at 0% 0%,rgba(247,199,200,.85),transparent 70%),radial-gradient(520px 460px at 100% 6%,rgba(99,221,255,.7),transparent 70%)!important;background-attachment:fixed!important;font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif!important;color:var(--ink)!important}
+html body *{scrollbar-color:#cfd1d5 transparent}
+/* text colors on light */
+html body [class*="text-slate-100"],html body [class*="text-slate-200"],html body [class*="text-white"]:not(button):not(.rate-btn){color:var(--ink)!important}
+html body [class*="text-slate-300"]{color:#2c2d30!important}
+html body [class*="text-slate-400"],html body [class*="text-slate-500"],html body [class*="text-slate-600"]{color:var(--mut)!important}
+html body [class*="text-teal-"],html body [class*="text-cyan-"],html body [class*="text-sky-"]{color:#0b7aa8!important}
+html body [class*="text-indigo-"],html body [class*="text-violet-"],html body [class*="text-purple-"]{color:#5b3fd0!important}
+html body [class*="text-amber-"],html body [class*="text-orange-"],html body [class*="text-yellow-"]{color:var(--or2)!important}
+html body [class*="text-rose-"],html body [class*="text-red-"]{color:#c4262e!important}
+html body [class*="text-emerald-"],html body [class*="text-green-"]{color:#157a45!important}
+html body h1,html body h2,html body h3{color:var(--ink)!important;letter-spacing:-.01em}
+/* surfaces: white cards, soft border, 16px */
+html body .stage-card,html body #live-status-hud{background:rgba(255,255,255,.92)!important;border:1px solid var(--line)!important;border-radius:20px!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;box-shadow:0 10px 30px -18px rgba(26,28,30,.25)!important}
 html body #live-status-hud{border-radius:0!important}
-html body [class*="bg-studio-9"],html body [class*="bg-studio-8"]{background-color:#10161d!important;border-color:var(--ln)!important}
-html body [class*="rounded-2xl"],html body [class*="rounded-xl"],html body [class*="rounded-lg"]{border-radius:6px!important;border-color:var(--ln)}
-html body #fixed-top-chrome header{background:rgba(15,19,24,.92)!important;border-bottom:1px solid var(--ln)!important}
-html body .stage-card>*:first-child{border-bottom:1px solid var(--ln)}
+html body [class*="bg-studio-9"],html body [class*="bg-studio-8"]{background-color:#f7f7f8!important;border-color:var(--line)!important}
+html body [class*="bg-studio-9"][class*="rounded"]{background-color:#fff!important}
+html body [class*="bg-teal-500/"],html body [class*="bg-slate-800"],html body [class*="bg-slate-900"]{background-color:#f1f2f4!important}
+html body [class*="rounded-2xl"]{border-radius:16px!important}html body [class*="rounded-xl"]{border-radius:12px!important}
+html body [class*="border-slate-"],html body [class*="border-teal-"]{border-color:var(--line)!important}
+html body #fixed-top-chrome header{background:rgba(251,251,251,.88)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)!important}
+html body #fixed-top-chrome{box-shadow:none!important}
+html body #live-status-hud{background:rgba(255,255,255,.9)!important}
+html body hr,html body .divide-y>*{border-color:var(--line)!important}
 /* inputs */
-html body textarea,html body input:not([type=checkbox]):not([type=radio]),html body select{border-radius:4px!important;background:#0b0f13!important;border:1px solid var(--ln)!important;box-shadow:none!important;color:var(--tx)}
-html body textarea:focus,html body input:focus,html body select:focus{border-color:var(--am)!important;outline:none}
-/* buttons: flat panel keys, hard bottom edge on primary like the reference */
-html body button{background:#1d2631!important;background-image:none!important;border:1px solid var(--ln)!important;border-radius:4px!important;color:var(--tx);box-shadow:none!important;text-shadow:none!important;letter-spacing:.2px}
-html body button:hover:not(:disabled){background:#243040!important;border-color:#3b4b5e!important}
-html body button.bg-teal-500,html body button.bg-indigo-500,html body #btn-auto-eval{background:var(--gr)!important;color:#07140d!important;border:0!important;font-weight:700;box-shadow:0 4px 0 #0f8a52!important}
-html body button.bg-teal-500:active:not(:disabled),html body #btn-auto-eval:active:not(:disabled){transform:translateY(3px)!important;box-shadow:0 1px 0 #0f8a52!important}
-html body #btn-auto-eval svg{color:#07140d}
-html body button[class*="bg-rose-500"]{background:var(--rd)!important;color:#fff!important}
-html body button[class*="bg-amber-400"]{background:var(--am)!important;color:#1a1200!important;box-shadow:0 4px 0 #9a6a00!important;border:0!important}
-html body button.bg-slate-200{background:#e9eef4!important;color:#0b1220!important}
-/* mode switcher + segmented tracks: square HMI selector */
-html body .lg-seg{border-radius:4px!important;background:#0b0f13!important;border:1px solid var(--ln)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-.lg-seg::before{border-radius:3px!important;background:var(--am)!important;border:0!important;box-shadow:0 0 12px rgba(255,176,0,.5)!important}
-html body .lg-seg>button[class]{border-radius:3px!important;background:transparent!important;border:0!important;color:var(--mu)!important}
-html body .lg-seg>button.lg-on[class]{color:#1a1200!important;text-shadow:none}
-/* ratings: dark track + LED-lit choice with check */
-html body [data-rating-group]{padding:3px!important;gap:3px!important;border-radius:4px!important;background:#0b0f13!important;border:1px solid var(--ln)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-html body [data-rating-group] .rate-btn{border-radius:3px!important;background:transparent!important;border:1px solid transparent!important;color:var(--mu)!important;font-weight:500!important}
-html body [data-rating-group] .rate-btn[data-sel="0"]{opacity:.7}
-html body [data-rating-group] .rate-btn[data-sel="1"]{opacity:1;color:#fff!important;font-weight:700!important;background:rgba(var(--g),.14)!important;border:1px solid rgb(var(--g))!important;box-shadow:0 0 12px rgba(var(--g),.35),inset 0 0 0 1px rgba(var(--g),.15)!important}
-html body [data-rating-group] .rate-btn[data-sel="1"]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:7px;background:rgb(var(--g));box-shadow:0 0 8px rgb(var(--g));vertical-align:0}
-html body [data-rating-group] .rate-btn[data-sel="1"]::after{content:"\2713";margin-inline-start:5px;font-weight:800;color:rgb(var(--g))}
+html body textarea,html body input:not([type=checkbox]):not([type=radio]),html body select{background:#fff!important;border:1px solid #cfd1d5!important;border-radius:8px!important;color:var(--ink)!important;box-shadow:none!important}
+html body textarea:focus,html body input:focus,html body select:focus{border-color:var(--or)!important;outline:none;box-shadow:0 0 0 3px rgba(249,106,18,.18)!important}
+html body ::placeholder{color:#80858f!important}
+/* buttons: outlined pills; primary = orange pill with dark text */
+html body button{background:#fff!important;background-image:none!important;border:1px solid #b9bbc1!important;border-radius:999px!important;color:var(--ink)!important;box-shadow:none!important;text-shadow:none!important;font-weight:600}
+html body button:hover:not(:disabled){background:#f7f7f8!important;border-color:#80858f!important}
+html body button.bg-teal-500,html body button.bg-indigo-500,html body #btn-auto-eval{background:var(--or)!important;color:var(--ink)!important;border:0!important;font-weight:700;box-shadow:none!important}
+html body button.bg-teal-500:hover:not(:disabled),html body #btn-auto-eval:hover:not(:disabled){background:#fb7f33!important}
+html body button.bg-teal-500:active:not(:disabled),html body #btn-auto-eval:active:not(:disabled){transform:scale(.98)!important}
+html body #btn-auto-eval svg,html body button.bg-teal-500 svg{color:var(--ink)}
+html body button[class*="bg-rose-500"]{background:#d92d3a!important;color:#fff!important;border:0!important}
+html body button[class*="bg-amber-400"]{background:#ffb84d!important;color:var(--ink)!important;border:0!important}
+html body button.bg-slate-200{background:var(--ink)!important;color:#fff!important}
+/* mode switcher */
+html body .lg-seg{border-radius:999px!important;background:#eef0f2!important;border:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lg-seg::before{border-radius:999px!important;background:#fff!important;border:1px solid var(--or)!important;box-shadow:0 2px 8px -2px rgba(249,106,18,.35)!important}
+html body .lg-seg>button[class]{background:transparent!important;border:0!important;color:var(--mut)!important}
+html body .lg-seg>button.lg-on[class]{color:var(--ink)!important;text-shadow:none}
+/* ratings */
+html body [data-rating-group]{padding:3px!important;gap:3px!important;border-radius:14px!important;background:#eef0f2!important;border:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body [data-rating-group] .rate-btn{border-radius:11px!important;background:transparent!important;border:1px solid transparent!important;color:var(--mut)!important;font-weight:500!important}
+html body [data-rating-group] .rate-btn[data-sel="0"]{opacity:.85}
+html body [data-rating-group] .rate-btn[data-sel="1"]{opacity:1;color:var(--ink)!important;font-weight:700!important;background:#fff!important;border:1.5px solid var(--or)!important;box-shadow:0 3px 10px -4px rgba(249,106,18,.45)!important}
+html body [data-rating-group] .rate-btn[data-sel="1"]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:rgb(var(--g));box-shadow:0 0 0 2px rgba(var(--g),.25)}
+html body [data-rating-group] .rate-btn[data-sel="1"]::after{content:"\2713";margin-inline-start:5px;font-weight:800;color:var(--or2)}
 html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!important}
-/* header name */
-#v13-name{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;letter-spacing:.5px;color:var(--tx);display:inline-flex;align-items:center;gap:6px}
-#v13-name i{display:inline-block;width:8px;height:15px;background:var(--gr);box-shadow:0 0 8px var(--gr);animation:v13bk 1s steps(1) infinite}
-@keyframes v13bk{50%{opacity:0}}
+html body [data-rating-group="cd"] .rate-btn{font-size:10px!important;white-space:nowrap;padding-inline:2px!important}
+html body .stage-card>button[onclick^="toggleStage"]{border-radius:0!important;border:0!important;background:transparent!important}
+html body .text-right{text-align:left!important}
+/* chips, badges, code */
+html body code,html body pre,html body .font-mono{color:#2c2d30!important}
+html body details>summary{color:var(--ink)}
+html body input[type=checkbox]{accent-color:var(--or)}
 /* splash */
-#v12-splash{background-color:#0f1318!important;background-image:linear-gradient(rgba(53,224,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(53,224,255,.07) 1px,transparent 1px)!important;background-size:48px 48px!important;gap:6px!important;font-family:"Chakra Petch",sans-serif}
-#v12-splash .k{color:var(--cy);font-size:12px;letter-spacing:3px;opacity:0;animation:v12fade .5s .1s forwards}
-#v12-splash .t{font-size:84px!important;line-height:1;font-weight:700;color:var(--tx);text-shadow:0 0 24px rgba(34,224,138,.45)!important;letter-spacing:2px;animation:v12pop .8s cubic-bezier(.2,.9,.3,1) both}
-#v12-splash .by{color:var(--am)!important;font-size:14px!important;letter-spacing:1.5px}
-#v12-splash .bar{width:180px!important;height:4px!important;border-radius:0!important;margin-top:18px!important;background:#2b3745!important}
-#v12-splash .bar i{background:repeating-linear-gradient(135deg,var(--am) 0 8px,#1a1200 8px 16px)!important;border-radius:0!important;width:100%!important;transform-origin:left;animation:v13load 1.8s ease-out forwards!important}
-@keyframes v13load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-#v12-splash .card{all:unset}
-@media (prefers-reduced-motion:reduce){body::before,body::after,#v13-name i{animation:none}}
-[data-rating-group="cd"] .rate-btn{font-size:10px!important;padding-inline:2px!important;white-space:nowrap}</style></head>
+#v12-splash{background-color:#fbfbfb!important;background-image:radial-gradient(520px 420px at 0% 0%,rgba(247,199,200,.9),transparent 70%),radial-gradient(520px 460px at 100% 0%,rgba(99,221,255,.8),transparent 70%)!important;gap:8px!important;font-family:Inter,system-ui,sans-serif}
+#v12-splash .t{font-size:72px!important;font-weight:700;color:var(--ink)!important;text-shadow:none!important;letter-spacing:-2px;animation:v12pop .8s cubic-bezier(.2,.9,.3,1) both}
+#v12-splash .by{color:var(--or2)!important;font-size:12px!important;letter-spacing:2.5px;text-transform:uppercase;font-weight:600}
+#v12-splash .bar{width:140px!important;height:4px!important;background:#e3e5e8!important;border-radius:99px!important;margin-top:20px!important}
+#v12-splash .bar i{background:var(--or)!important;width:100%!important;transform-origin:left;animation:v14load 1.8s ease-out forwards!important}
+@keyframes v14load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style></head>
 <body class="min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-teal-500/30 selection:text-teal-100">
-<div id="v12-splash" aria-hidden="true"><div class="k">POWER ON · S2S EVAL</div><div class="t">S2S</div><div class="by">Made by Osama Imam</div><div class="bar"><i></i></div></div>
+<div id="v12-splash" aria-hidden="true"><div class="t">S2S</div><div class="by">Made by Osama Imam</div><div class="bar"><i></i></div></div>
 
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 bg-studio-900 border border-studio-700 text-slate-100 px-4 py-2.5 rounded-2xl shadow-2xl shadow-black/60 text-xs font-semibold max-w-[92vw]">
     <span id="toast-dot" class="w-2 h-2 rounded-full bg-teal-400 shrink-0"></span>
-    <span id="toast-text" class="leading-snug">تم</span>
+    <span id="toast-text" class="leading-snug">Done</span>
   </div>
 
   <!-- ALWAYS-FIXED TOP CHROME (HEADER + EXPANDED HUD + PINNED GENDER BAR + ERROR BAR) -->
@@ -348,16 +361,16 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
         <div class="hidden sm:flex w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/35 items-center justify-center text-teal-400 shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0z"/><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0z"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M9 21h6"/></svg>
         </div>
-        <span id="v13-name">S2S<i></i></span>
+        <span style="font-family:Inter,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.03em;color:#1a1c1e">S2S</span>
       </div>
 
       <!-- 2-View Switcher -->
       <nav class="flex items-center bg-studio-900 p-1 rounded-xl border border-slate-800">
         <button type="button" onclick="switchView('workspace')" id="nav-workspace" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-500 text-slate-950 shadow-sm transition">
-          مساحة العمل
+          Workspace
         </button>
         <button type="button" onclick="switchView('settings')" id="nav-settings" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-100 transition">
-          الإعدادات
+          Settings
         </button>
       </nav>
 
@@ -371,7 +384,7 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
     <div id="live-status-hud" class="bg-studio-900/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-2 flex items-start justify-between gap-3">
       <div class="flex items-start gap-2.5 min-w-0 flex-1">
         <span id="hud-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0 mt-1.5"></span>
-        <div id="hud-status-text" class="text-xs sm:text-sm font-semibold text-slate-100 leading-relaxed whitespace-normal break-words">في الانتظار — صوّر التاسك للبدء</div>
+        <div id="hud-status-text" class="text-xs sm:text-sm font-semibold text-slate-100 leading-relaxed whitespace-normal break-words">Waiting. Capture a task to start</div>
       </div>
       <span id="hud-phase-badge" class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-md bg-studio-950 border border-slate-700 text-slate-300 shrink-0 mt-0.5">IDLE</span>
     </div>
@@ -381,19 +394,19 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
       <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
         <!-- Speaker (User) Gender -->
         <div class="flex items-center gap-2">
-          <span class="text-[11px] font-semibold text-slate-400">المتحدث (أنا):</span>
+          <span class="text-[11px] font-semibold text-slate-400">Speaker (me):</span>
           <div class="flex items-center bg-studio-950 p-0.5 rounded-lg border border-slate-800 text-[11px]">
-            <button type="button" onclick="setUserGender('m', true)" id="top-user-gender-m" class="px-3 py-1 rounded-md bg-teal-500 text-slate-950 font-bold transition">ذكر</button>
-            <button type="button" onclick="setUserGender('f', true)" id="top-user-gender-f" class="px-3 py-1 rounded-md text-slate-400 hover:text-slate-100 font-semibold transition">أنثى</button>
+            <button type="button" onclick="setUserGender('m', true)" id="top-user-gender-m" class="px-3 py-1 rounded-md bg-teal-500 text-slate-950 font-bold transition">Male</button>
+            <button type="button" onclick="setUserGender('f', true)" id="top-user-gender-f" class="px-3 py-1 rounded-md text-slate-400 hover:text-slate-100 font-semibold transition">Female</button>
           </div>
         </div>
 
         <!-- Model Voice Gender -->
         <div id="top-model-gender-wrap" class="flex items-center gap-2 px-2 py-0.5 rounded-xl border border-transparent transition">
-          <span id="top-model-gender-prompt" class="text-[11px] font-semibold text-slate-400">صوت الموديل:</span>
+          <span id="top-model-gender-prompt" class="text-[11px] font-semibold text-slate-400">Model voice:</span>
           <div class="flex items-center bg-studio-950 p-0.5 rounded-lg border border-slate-800 text-[11px]">
-            <button type="button" onclick="setListenerGender('m', true)" id="top-model-gender-m" class="px-3 py-1 rounded-md bg-teal-500 text-slate-950 font-bold transition">راجل</button>
-            <button type="button" onclick="setListenerGender('f', true)" id="top-model-gender-f" class="px-3 py-1 rounded-md text-slate-400 hover:text-slate-100 font-semibold transition">بنت</button>
+            <button type="button" onclick="setListenerGender('m', true)" id="top-model-gender-m" class="px-3 py-1 rounded-md bg-teal-500 text-slate-950 font-bold transition">Male</button>
+            <button type="button" onclick="setListenerGender('f', true)" id="top-model-gender-f" class="px-3 py-1 rounded-md text-slate-400 hover:text-slate-100 font-semibold transition">Female</button>
           </div>
         </div>
       </div>
@@ -405,16 +418,16 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
         <div class="flex items-start gap-2.5 min-w-0 flex-1">
           <span class="w-2 h-2 rounded-full bg-rose-400 mt-1.5 shrink-0"></span>
           <div class="min-w-0">
-            <div id="error-retry-title" class="text-xs font-bold text-rose-200">حدث خطأ أثناء التنفيذ</div>
+            <div id="error-retry-title" class="text-xs font-bold text-rose-200">An error occurred while running</div>
             <div id="error-retry-detail" class="text-[11px] text-rose-200/80 break-words leading-snug mt-0.5"></div>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" onclick="retryLastFailedAction()" id="btn-universal-retry" class="px-3.5 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 01-12.8 5.3M4.5 12a7.5 7.5 0 0112.8-5.3"/><path d="M17.5 3v4h-4M6.5 21v-4h4"/><circle class="ic-d" cx="12" cy="12" r="1.2"/></svg>
-            <span>إعادة المحاولة</span>
+            <span>Retry</span>
           </button>
-          <button type="button" onclick="clearErrorRetry()" class="px-2.5 py-1.5 rounded-xl bg-studio-900 hover:bg-studio-800 border border-slate-700 text-slate-300 hover:text-white text-xs transition" title="إخفاء">
+          <button type="button" onclick="clearErrorRetry()" class="px-2.5 py-1.5 rounded-xl bg-studio-900 hover:bg-studio-800 border border-slate-700 text-slate-300 hover:text-white text-xs transition" title="Dismiss">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
           </button>
         </div>
@@ -432,20 +445,20 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
       <div class="grid grid-cols-3 gap-1.5 flex-1">
         <button type="button" onclick="activateStage('capture', true)" id="stepper-capture" class="px-2 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-teal-500/15 border border-teal-500/40 text-teal-300 flex items-center justify-center gap-1.5 transition">
           <span class="w-5 h-5 rounded-full bg-teal-500 text-slate-950 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
-          <span class="whitespace-nowrap">التاسك</span>
+          <span class="whitespace-nowrap">Task</span>
         </button>
         <button type="button" onclick="activateStage('console', true)" id="stepper-console" class="px-2 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-semibold bg-studio-950/60 border border-slate-800 text-slate-400 hover:text-slate-100 flex items-center justify-center gap-1.5 transition">
           <span class="w-5 h-5 rounded-full bg-studio-800 text-slate-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
-          <span class="whitespace-nowrap">المحادثة</span>
+          <span class="whitespace-nowrap">Conversation</span>
         </button>
         <button type="button" onclick="activateStage('rating', true)" id="stepper-rating" class="px-2 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-semibold bg-studio-950/60 border border-slate-800 text-slate-400 hover:text-slate-100 flex items-center justify-center gap-1.5 transition">
           <span class="w-5 h-5 rounded-full bg-studio-800 text-slate-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
-          <span class="whitespace-nowrap">التقييم</span>
+          <span class="whitespace-nowrap">Rating</span>
         </button>
       </div>
       <button type="button" onclick="resetCurrentTask()" class="px-3.5 py-2 rounded-xl bg-studio-850 hover:bg-studio-800 border border-slate-700/80 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5 shrink-0 transition">
         <svg class="w-3.5 h-3.5 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>
-        <span class="whitespace-nowrap">تاسك جديد</span>
+        <span class="whitespace-nowrap">New task</span>
       </button>
     </div>
 
@@ -459,14 +472,14 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
           <span id="stage-dot-capture" class="w-7 h-7 rounded-xl bg-teal-500/15 border border-teal-500/40 text-teal-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
           <div class="min-w-0 flex-1">
             <div class="text-sm font-bold text-slate-100 flex items-center gap-2 flex-wrap">
-              <span>المرحلة 1: التقاط وتحليل التاسك</span>
-              <span id="stage-badge-capture" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-teal-500/15 text-teal-300 border border-teal-500/30">المرحلة النشطة</span>
+              <span>Stage 1: Capture and analyze the task</span>
+              <span id="stage-badge-capture" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-teal-500/15 text-teal-300 border border-teal-500/30">Active stage</span>
             </div>
-            <div id="stage-summary-capture" class="text-[11px] text-slate-400 leading-relaxed whitespace-normal break-words mt-1">صوّر الشاشة بالكاميرا أو ارفع صورة أو الصق عبر Ctrl+V للبدء الفوري</div>
+            <div id="stage-summary-capture" class="text-[11px] text-slate-400 leading-relaxed whitespace-normal break-words mt-1">Photograph the screen, upload an image, or paste with Ctrl+V to start right away</div>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0 text-slate-400">
-          <span class="stage-toggle-label text-[11px] font-semibold hidden sm:inline">تصغير</span>
+          <span class="stage-toggle-label text-[11px] font-semibold hidden sm:inline">Collapse</span>
           <svg class="stage-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
         </div>
       </button>
@@ -483,11 +496,11 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
               <div class="space-y-2.5">
                 <button type="button" onclick="document.getElementById('camera-input').click()" class="w-full py-3 px-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 transition shadow-lg shadow-teal-500/10">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" d="M3.5 11a4 4 0 014-4h9a4 4 0 014 4v5a4 4 0 01-4 4h-9a4 4 0 01-4-4z"/><path d="M3.5 11a4 4 0 014-4h9a4 4 0 014 4v5a4 4 0 01-4 4h-9a4 4 0 01-4-4z"/><path d="M9 7l1-1.7a1 1 0 01.9-.5h2.2a1 1 0 01.9.5L15 7"/><circle cx="12" cy="13.5" r="3"/><circle class="ic-d" cx="17.2" cy="10.6" r="0.9"/></svg>
-                  <span>تصوير التاسك بالكاميرا</span>
+                  <span>Capture the task with the camera</span>
                 </button>
                 <button type="button" onclick="document.getElementById('gallery-input').click()" class="w-full py-2.5 px-4 rounded-xl bg-studio-925 hover:bg-studio-850 border border-slate-800 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition">
                   <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" d="M3.5 8a4 4 0 014-4h9a4 4 0 014 4v8a4 4 0 01-4 4h-9a4 4 0 01-4-4z"/><path d="M3.5 8a4 4 0 014-4h9a4 4 0 014 4v8a4 4 0 01-4 4h-9a4 4 0 01-4-4z"/><path d="M4 17l4.3-4.3a1.6 1.6 0 012.3 0L15 17M13.2 15.2l1.1-1.1a1.6 1.6 0 012.3 0L20 17.4"/><circle class="ic-d" cx="9" cy="9" r="1.4"/></svg>
-                  <span>اختيار صورة أو لصق Ctrl+V</span>
+                  <span>Choose an image or paste (Ctrl+V)</span>
                 </button>
               </div>
 
@@ -495,7 +508,7 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
                 <img id="screenshot-preview-img" src="" alt="Task Preview" class="w-full max-h-52 object-contain bg-black" />
                 <div id="analyzing-overlay" class="hidden absolute inset-0 bg-studio-950/85 backdrop-blur-xs flex flex-col items-center justify-center gap-2 p-3 text-center">
                   <div class="w-5 h-5 border-2 border-teal-400/30 border-t-teal-400 rounded-full animate-spin"></div>
-                  <span id="analyzing-status-text" class="text-xs font-semibold text-slate-100">جاري تحليل التاسك...</span>
+                  <span id="analyzing-status-text" class="text-xs font-semibold text-slate-100">Analyzing the task...</span>
                 </div>
               </div>
             </div>
@@ -503,30 +516,30 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
             <!-- Extracted Dual-Track Task Profile -->
             <div class="md:col-span-7 bg-studio-925 border border-slate-800/90 rounded-2xl p-4 space-y-3 text-xs">
               <div class="flex items-center justify-between pb-2 border-b border-slate-800/90">
-                <span class="font-bold text-slate-200">ملف التاسك المقفول (Dual-Track Language)</span>
-                <span id="meta-bucket" class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-studio-950 border border-slate-800 text-teal-300">بانتظار الصورة</span>
+                <span class="font-bold text-slate-200">Locked task profile (Dual-Track Language)</span>
+                <span id="meta-bucket" class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-studio-950 border border-slate-800 text-teal-300">Waiting for image</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div class="bg-studio-950/80 border border-teal-500/25 rounded-xl p-2.5">
-                  <div class="text-[10px] text-teal-400 font-semibold mb-0.5">لهجتك أنت (المتحدث / You)</div>
+                  <div class="text-[10px] text-teal-400 font-semibold mb-0.5">Your dialect (Speaker / You)</div>
                   <div id="meta-user-dialect" class="text-slate-100 font-bold text-xs">—</div>
                 </div>
                 <div class="bg-studio-950/80 border border-indigo-500/25 rounded-xl p-2.5">
-                  <div class="text-[10px] text-indigo-300 font-semibold mb-0.5">المطلوب من الموديل (Model Target)</div>
+                  <div class="text-[10px] text-indigo-300 font-semibold mb-0.5">Required from the model (Model Target)</div>
                   <div id="meta-model-dialect" class="text-slate-100 font-bold text-xs">—</div>
                 </div>
               </div>
 
               <div class="space-y-1.5 pt-1">
-                <div class="flex flex-wrap justify-between gap-2"><span class="text-slate-400 shrink-0">السيناريو:</span><span id="meta-title" class="text-slate-100 font-semibold text-left break-words">—</span></div>
-                <div class="flex flex-wrap justify-between gap-2"><span class="text-slate-400 shrink-0">وضع التنفيذ:</span><span id="meta-exec-mode" class="font-mono text-teal-400 text-left text-[11px] break-words">—</span></div>
-                <div class="flex flex-wrap justify-between gap-2"><span class="text-slate-400 shrink-0">الأولوية:</span><span id="meta-priority" class="font-mono text-slate-300 text-left text-[11px] break-words">—</span></div>
-                <div class="flex flex-wrap justify-between gap-2"><span class="text-slate-400 shrink-0">المدة وأقل أدوار:</span><span class="font-mono text-slate-200 text-left"><span id="meta-duration">—</span> · <span id="meta-minturns">—</span></span></div>
+                <div class="flex flex-wrap justify-between gap-2"><span class="text-slate-400 shrink-0">Scenario:</span><span id="meta-title" class="text-slate-100 font-semibold text-left break-words">—</span></div>
+                <div class="flex flex-wrap justify-between gap-2"><span class="text-slate-400 shrink-0">Execution mode:</span><span id="meta-exec-mode" class="font-mono text-teal-400 text-left text-[11px] break-words">—</span></div>
+                <div class="flex flex-wrap justify-between gap-2"><span class="text-slate-400 shrink-0">Priority:</span><span id="meta-priority" class="font-mono text-slate-300 text-left text-[11px] break-words">—</span></div>
+                <div class="flex flex-wrap justify-between gap-2"><span class="text-slate-400 shrink-0">Duration and minimum turns:</span><span class="font-mono text-slate-200 text-left"><span id="meta-duration">—</span> · <span id="meta-minturns">—</span></span></div>
               </div>
 
               <div id="meta-objective-wrap" class="hidden pt-2 border-t border-slate-800/90">
-                <div class="text-[11px] font-semibold text-slate-400 mb-1">الهدف والقيود المطلوبة:</div>
+                <div class="text-[11px] font-semibold text-slate-400 mb-1">Goal and required constraints:</div>
                 <p id="meta-objective" class="text-slate-300 leading-relaxed text-[11px]" dir="auto"></p>
               </div>
             </div>
@@ -545,14 +558,14 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
           <span id="stage-dot-console" class="w-7 h-7 rounded-xl bg-studio-850 border border-slate-700 text-slate-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
           <div class="min-w-0 flex-1">
             <div class="text-sm font-bold text-slate-100 flex items-center gap-2 flex-wrap">
-              <span>المرحلة 2: المحادثة الحية (Model A & Model B)</span>
-              <span id="stage-badge-console" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-studio-950 text-slate-400 border border-slate-800">مصغّرة</span>
+              <span>Stage 2: Live conversation (Model A & Model B)</span>
+              <span id="stage-badge-console" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-studio-950 text-slate-400 border border-slate-800">Collapsed</span>
             </div>
-            <div id="stage-summary-console" class="text-[11px] text-slate-400 leading-relaxed whitespace-normal break-words mt-1">ستفتح تلقائياً فور تحليل صورة التاسك وتجهيز Turn 1</div>
+            <div id="stage-summary-console" class="text-[11px] text-slate-400 leading-relaxed whitespace-normal break-words mt-1">Opens automatically once the task image is analyzed and Turn 1 is ready</div>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0 text-slate-400">
-          <span class="stage-toggle-label text-[11px] font-semibold hidden sm:inline">توسيع</span>
+          <span class="stage-toggle-label text-[11px] font-semibold hidden sm:inline">Expand</span>
           <svg class="stage-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
         </div>
       </button>
@@ -586,58 +599,58 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-800/80 text-xs">
-                <label class="inline-flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer select-none" title="إدراج تاجات المشاعر والأصوات مثل [laughs] [coughs] [sighs] [sad] لـ ElevenLabs">
+                <label class="inline-flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer select-none" title="Insert emotion and sound tags such as [laughs] [coughs] [sighs] [sad] for ElevenLabs">
                   <input type="checkbox" id="workspace-audio-tags-toggle" checked onchange="toggleAudioTagsOption(this.checked)" class="rounded bg-studio-950 border-slate-700 accent-teal-500 focus:ring-0">
-                  <span>تاجات المشاعر والأصوات (Tags)</span>
+                  <span>Emotion and sound tags (Tags)</span>
                 </label>
                 <label class="inline-flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer select-none">
                   <input type="checkbox" id="auto-loop-toggle" checked class="rounded bg-studio-950 border-slate-700 accent-teal-500 focus:ring-0">
-                  <span>الحلقة التلقائية (تحدث ثم استمع)</span>
+                  <span>Auto loop (speak, then listen)</span>
                 </label>
               </div>
             </div>
 
             <!-- Transition Banner (Model A -> Model B -> Eval) -->
             <div id="transition-banner" class="hidden bg-indigo-950/35 border border-indigo-500/45 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-              <p id="transition-banner-msg" class="text-xs font-bold text-indigo-200">تم استيفاء مدة وأهداف Model A — يمكنك الانتقال الآن إلى Model B</p>
+              <p id="transition-banner-msg" class="text-xs font-bold text-indigo-200">Model A duration and goals are met. You can move on to Model B now</p>
               <button type="button" onclick="handleModelTransition()" id="btn-transition-action" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold transition">
-                إنهاء A وتجهيز B
+                End A and prepare B
               </button>
             </div>
 
             <!-- Manual Start Banner for Model B (Never Auto-Starts) -->
             <div id="model-b-ready-banner" class="hidden bg-teal-950/30 border border-teal-500/45 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
               <div class="space-y-0.5">
-                <p class="text-xs font-bold text-teal-300">Model B جاهز للبدء (بداية جديدة ومختلفة)</p>
-                <p class="text-[11px] text-slate-400">جهّز Model B على اللابتوب أولاً، وعندما يصبح جاهزاً للاستماع اضغط ابدأ.</p>
+                <p class="text-xs font-bold text-teal-300">Model B is ready to start (a new, different opening)</p>
+                <p class="text-[11px] text-slate-400">Set up Model B on the laptop first. When it is ready to listen, press Start.</p>
               </div>
               <button type="button" onclick="startModelBConversationNow()" class="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" style="fill-opacity:1" d="M9 6.3a1 1 0 011.5-.85l7.4 4.7a1 1 0 010 1.7l-7.4 4.7A1 1 0 019 15.7z" transform="translate(-.5 1.2)"/></svg>
-                <span>ابدأ المحادثة مع Model B الآن</span>
+                <span>Start the conversation with Model B now</span>
               </button>
             </div>
 
             <!-- Current Spoken Script & ElevenLabs Player -->
             <div class="bg-studio-925 border border-slate-800/90 rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span id="active-turn-label" class="font-mono text-xs font-bold text-teal-300">Model A — جاهز</span>
+                <span id="active-turn-label" class="font-mono text-xs font-bold text-teal-300">Model A — ready</span>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="copyCurrentScript()" class="px-2.5 py-1 rounded-lg bg-studio-950 hover:bg-studio-850 border border-slate-800 text-[11px] font-medium text-slate-300 transition">نسخ</button>
-                  <button type="button" onclick="handleModelTransition()" id="btn-quick-switch-b" class="px-2.5 py-1 rounded-lg bg-studio-950 hover:bg-studio-850 border border-slate-800 text-[11px] font-medium text-indigo-300 transition">الانتقال إلى B</button>
+                  <button type="button" onclick="copyCurrentScript()" class="px-2.5 py-1 rounded-lg bg-studio-950 hover:bg-studio-850 border border-slate-800 text-[11px] font-medium text-slate-300 transition">Copy</button>
+                  <button type="button" onclick="handleModelTransition()" id="btn-quick-switch-b" class="px-2.5 py-1 rounded-lg bg-studio-950 hover:bg-studio-850 border border-slate-800 text-[11px] font-medium text-indigo-300 transition">Move to B</button>
                 </div>
               </div>
 
-              <textarea id="current-script-box" rows="3" dir="auto" placeholder="النص المطلوب نطقه سيظهر هنا تلقائياً بعد تصوير التاسك..." class="w-full bg-studio-950 border border-slate-800 focus:border-teal-500/60 rounded-xl p-3.5 text-base text-slate-100 leading-relaxed focus:outline-none resize-none"></textarea>
+              <textarea id="current-script-box" rows="3" dir="auto" placeholder="The script to speak will appear here automatically after the task is captured..." class="w-full bg-studio-950 border border-slate-800 focus:border-teal-500/60 rounded-xl p-3.5 text-base text-slate-100 leading-relaxed focus:outline-none resize-none"></textarea>
 
               <div id="translation-wrap" class="hidden bg-studio-950/70 border border-slate-800/90 rounded-xl px-3 py-2 text-xs text-slate-400">
-                <span class="text-slate-500 font-semibold">الترجمة: </span>
+                <span class="text-slate-500 font-semibold">Translation: </span>
                 <span id="translation-text"></span>
               </div>
 
               <div class="flex items-center justify-between gap-3 pt-1">
                 <button type="button" onclick="speakCurrentScript()" id="btn-speak" class="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold flex items-center gap-2 transition">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" style="fill-opacity:1" d="M9 6.3a1 1 0 011.5-.85l7.4 4.7a1 1 0 010 1.7l-7.4 4.7A1 1 0 019 15.7z" transform="translate(-.5 1.2)"/></svg>
-                  <span id="btn-speak-label">نطق بصوتي</span>
+                  <span id="btn-speak-label">Speak with my voice</span>
                 </button>
 
                 <div id="waveform-bars" class="flex-1 h-5 flex items-end justify-center gap-1 px-2">
@@ -651,7 +664,7 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
                 </div>
 
                 <button type="button" onclick="stopAllAudioAndMic()" class="px-3.5 py-2 rounded-xl bg-studio-850 hover:bg-studio-800 border border-slate-700/80 text-xs font-semibold text-slate-300 transition">
-                  إيقاف
+                  Stop
                 </button>
               </div>
             </div>
@@ -661,7 +674,7 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span id="rec-dot" class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
-                  <span id="rec-status-title" class="text-xs font-bold text-slate-200 leading-snug">الاستماع لصوت الموديل (Smart Endpointing)</span>
+                  <span id="rec-status-title" class="text-xs font-bold text-slate-200 leading-snug">Listening to the model’s voice (Smart Endpointing)</span>
                 </div>
                 <span id="rec-timer" class="font-mono text-xs text-slate-400 shrink-0">00:00</span>
               </div>
@@ -675,40 +688,40 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
               <div id="endpointing-hint-bar" class="hidden bg-studio-950 border border-slate-800 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
                 <span id="endpointing-hint-text" class="text-[11px] font-semibold text-slate-200 leading-relaxed"></span>
                 <button type="button" onclick="extendSilenceWait(5000)" id="btn-extend-wait" class="px-2.5 py-1 rounded-lg bg-studio-850 hover:bg-studio-800 border border-slate-700 text-[11px] font-bold text-amber-300 transition shrink-0">
-                  +5 ثوانٍ انتظار
+                  +5s wait
                 </button>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button type="button" onclick="startModelRecording()" id="btn-start-listen" class="py-2.5 px-3 rounded-xl bg-studio-850 hover:bg-studio-800 border border-slate-700 text-slate-100 text-xs font-bold flex items-center justify-center gap-1.5 transition">
                   <svg class="w-3.5 h-3.5 text-teal-400" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0z"/><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0z"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M9 21h6"/></svg>
-                  <span>ابدأ الاستماع</span>
+                  <span>Start listening</span>
                 </button>
                 <button type="button" onclick="finishRecordingAndReply()" id="btn-finish-listen" disabled class="py-2.5 px-3 rounded-xl bg-teal-500 disabled:bg-studio-850 disabled:text-slate-500 hover:bg-teal-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5 transition">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" d="M20.5 3.5l-6.3 17-3-7.2-7.2-3z"/><path d="M20.5 3.5l-6.3 17-3-7.2-7.2-3zM11.2 13.3l4.4-4.4"/></svg>
-                  <span>رد عليه الآن</span>
+                  <span>Reply now</span>
                 </button>
                 <button type="button" onclick="finishRecordingAndCloseModel(false)" id="btn-finish-close-model" disabled class="py-2.5 px-3 rounded-xl bg-studio-850 disabled:opacity-40 hover:bg-studio-800 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" d="M7.5 6.5h9a1 1 0 011 1v9a1 1 0 01-1 1h-9a1 1 0 01-1-1v-9a1 1 0 011-1z"/><path d="M8 6.5h8a1.5 1.5 0 011.5 1.5v8a1.5 1.5 0 01-1.5 1.5H8A1.5 1.5 0 016.5 16V8A1.5 1.5 0 018 6.5z"/></svg>
-                  <span>احفظ آخر رد وأنهِ</span>
+                  <span>Save last reply and finish</span>
                 </button>
               </div>
 
               <!-- Text Fallback Input -->
               <div class="flex items-center gap-2 pt-2.5 border-t border-slate-800/80">
-                <input id="model-reply-input" type="text" dir="auto" placeholder="أو اكتب رد الموديل يدوياً هنا واضغط Enter..." class="flex-1 bg-studio-950 border border-slate-800 focus:border-teal-500/60 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none" onkeydown="if(event.key==='Enter') submitModelReplyText()">
-                <button type="button" onclick="submitModelReplyText()" class="px-3.5 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 text-slate-100 text-xs font-semibold transition">إرسال</button>
+                <input id="model-reply-input" type="text" dir="auto" placeholder="Or type the model’s reply here and press Enter..." class="flex-1 bg-studio-950 border border-slate-800 focus:border-teal-500/60 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none" onkeydown="if(event.key==='Enter') submitModelReplyText()">
+                <button type="button" onclick="submitModelReplyText()" class="px-3.5 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 text-slate-100 text-xs font-semibold transition">Send</button>
               </div>
             </div>
 
             <!-- Transcript Log with Audio Vault & DSP QA Cards -->
             <div class="bg-studio-925 border border-slate-800/90 rounded-2xl p-4 flex flex-col min-h-[210px]">
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-bold text-slate-300">سجل المحادثة والتسجيلات — <span id="transcript-model-title" class="text-teal-300">Model A</span></span>
-                <span class="text-[10px] text-slate-500">اضغط تشغيل لمراجعة صوت الموديل</span>
+                <span class="text-xs font-bold text-slate-300">Conversation log and recordings — <span id="transcript-model-title" class="text-teal-300">Model A</span></span>
+                <span class="text-[10px] text-slate-500">Press play to review the model’s voice</span>
               </div>
               <div id="transcript-feed" class="flex-1 overflow-y-auto space-y-3 pr-1 max-h-[340px]">
-                <div class="text-center py-8 text-xs text-slate-500">لا توجد ردود مسجلة في هذا الموديل بعد.</div>
+                <div class="text-center py-8 text-xs text-slate-500">No replies recorded for this model yet.</div>
               </div>
             </div>
 
@@ -716,7 +729,7 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
             <details class="bg-studio-925 rounded-xl border border-slate-800/90 p-3 text-xs">
               <summary class="cursor-pointer font-semibold text-slate-400 hover:text-slate-200 select-none flex items-center gap-2 transition">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" d="M12 3.5a8.5 8.5 0 100 17 8.5 8.5 0 000-17z"/><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/><circle class="ic-d" cx="12" cy="12" r="0.9"/></svg>
-                <span>توقيت الخطوات (Diagnostics)</span>
+                <span>Step timing (Diagnostics)</span>
               </summary>
               <ol id="timing-list" class="space-y-1 pt-2.5 text-slate-400 font-mono text-[11px]"></ol>
             </details>
@@ -736,15 +749,15 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!imp
           <span id="stage-dot-rating" class="w-7 h-7 rounded-xl bg-studio-850 border border-slate-700 text-slate-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
           <div class="min-w-0 flex-1">
             <div class="text-sm font-bold text-slate-100 flex items-center gap-2 flex-wrap">
-              <span>المرحلة 3: التقييم النهائي والـ Rationale</span>
-              <span id="stage-badge-rating" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-studio-950 text-slate-400 border border-slate-800">مصغّرة</span>
+              <span>Stage 3: Final evaluation and Rationale</span>
+              <span id="stage-badge-rating" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-studio-950 text-slate-400 border border-slate-800">Collapsed</span>
               <span id="auto-issues-count-badge" class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-studio-950 border border-slate-800 text-slate-400">0 auto-flags</span>
             </div>
-            <div id="stage-summary-rating" class="text-[11px] text-slate-400 leading-relaxed whitespace-normal break-words mt-1">ستفتح تلقائياً بعد إنهاء Model B لتقييم المحادثتين وكتابة الـ Rationale</div>
+            <div id="stage-summary-rating" class="text-[11px] text-slate-400 leading-relaxed whitespace-normal break-words mt-1">Opens automatically after Model B ends, to rate both conversations and write the Rationale</div>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0 text-slate-400">
-          <span class="stage-toggle-label text-[11px] font-semibold hidden sm:inline">توسيع</span>
+          <span class="stage-toggle-label text-[11px] font-semibold hidden sm:inline">Expand</span>
           <svg class="stage-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
         </div>
       </button>
@@ -1114,7 +1127,7 @@ EDGE CASES (official guideline rules):
         v11DecidedCheck(out);
         const missing = RATIONALE_SECTIONS.filter(s => !out.includes(s));
         if (missing.length && out.trim() && typeof showToast === 'function') {
-          showToast('الـ Rationale ناقص أقسام: ' + missing.map(s => s.replace(':', '')).join(', '), true);
+          showToast('Rationale is missing sections: ' + missing.map(s => s.replace(':', '')).join(', '), true);
         }
       } catch (e) { /* never block */ }
       return out;
@@ -1311,7 +1324,7 @@ Classify "turnState" accurately into ONE of 3 states:
       if (!card) return;
       card.setAttribute('data-expanded', expanded ? 'true' : 'false');
       const toggleLabel = card.querySelector('.stage-toggle-label');
-      if (toggleLabel) toggleLabel.textContent = expanded ? 'تصغير' : 'توسيع';
+      if (toggleLabel) toggleLabel.textContent = expanded ? 'Collapse' : 'Expand';
     }
 
     function updateStepperAndBadges() {
@@ -1357,13 +1370,13 @@ Classify "turnState" accurately into ONE of 3 states:
 
         if (badge) {
           if (state === 'active') {
-            badge.textContent = 'المرحلة النشطة';
+            badge.textContent = 'Active stage';
             badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-md bg-teal-500/15 text-teal-300 border border-teal-500/30';
           } else if (state === 'done') {
-            badge.textContent = isExpanded ? 'مكتملة · مفتوحة' : 'مكتملة · مصغّرة';
+            badge.textContent = isExpanded ? 'Done · open' : 'Done · collapsed';
             badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-md bg-studio-950 text-teal-400 border border-teal-500/25';
           } else {
-            badge.textContent = isExpanded ? 'مفتوحة' : 'مصغّرة';
+            badge.textContent = isExpanded ? 'Open' : 'Collapsed';
             badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-md bg-studio-950 text-slate-400 border border-slate-800';
           }
         }
@@ -1375,22 +1388,22 @@ Classify "turnState" accurately into ONE of 3 states:
         const p = appState.taskProfile;
         const uD = [p.userLanguage || p.language, p.userDialect || p.dialect].filter(Boolean).join(' - ');
         const mD = [p.modelTargetLanguage || p.language, p.modelTargetDialect || p.dialect].filter(Boolean).join(' - ');
-        sumCap.textContent = `${p.scenarioTitle || 'تاسك محمّل'} | لهجتك: ${uD || '—'} | المطلوب من الموديل: ${mD || '—'}`;
+        sumCap.textContent = `${p.scenarioTitle || 'Task loaded'} | Your dialect: ${uD || '—'} | Required from the model: ${mD || '—'}`;
       }
       const sumCon = document.getElementById('stage-summary-console');
       if (sumCon) {
         if (hasAnyTranscript || hasTask) {
-          sumCon.textContent = `Model A: ${appState.transcripts.A.length} ردود (${formatTime(appState.timers.A)}) | Model B: ${appState.transcripts.B.length} ردود (${formatTime(appState.timers.B)})`;
+          sumCon.textContent = `Model A: ${appState.transcripts.A.length} replies (${formatTime(appState.timers.A)}) | Model B: ${appState.transcripts.B.length} replies (${formatTime(appState.timers.B)})`;
         } else {
-          sumCon.textContent = 'ستفتح تلقائياً فور تحليل صورة التاسك وتجهيز Turn 1';
+          sumCon.textContent = 'Opens automatically once the task image is analyzed and Turn 1 is ready';
         }
       }
       const sumRat = document.getElementById('stage-summary-rating');
       if (sumRat) {
         const hasRat = Boolean(document.getElementById('rationale-output')?.value?.trim());
         sumRat.textContent = hasRat
-          ? `التفضيل: ${appState.ratings.overall} | Task Success: A (${appState.ratings.tsA}) · B (${appState.ratings.tsB})`
-          : 'ستفتح تلقائياً بعد إنهاء Model B لتقييم المحادثتين وكتابة الـ Rationale';
+          ? `Preference: ${appState.ratings.overall} | Task Success: A (${appState.ratings.tsA}) · B (${appState.ratings.tsB})`
+          : 'Opens automatically after Model B ends, to rate both conversations and write the Rationale';
       }
     }
 
@@ -1558,7 +1571,7 @@ Classify "turnState" accurately into ONE of 3 states:
         document.body.removeChild(ta);
         showToast(successMsg);
       } catch (_) {
-        showToast('تعذر النسخ التلقائي', true);
+        showToast('Auto copy failed', true);
       }
     }
 
@@ -1612,7 +1625,7 @@ Classify "turnState" accurately into ONE of 3 states:
         safeSetLS(STORAGE_KEY, JSON.stringify(cur));
       } catch (_) {}
       persistSessionSnapshot();
-      if (notify) showToast(`تم تحديد المتحدث: ${appState.userGender === 'f' ? 'أنثى' : 'ذكر'}`);
+      if (notify) showToast(`Speaker set: ${appState.userGender === 'f' ? 'Female' : 'Male'}`);
     }
 
     function setListenerGender(g, fromUserTap = false) {
@@ -1631,7 +1644,7 @@ Classify "turnState" accurately into ONE of 3 states:
         if (prev !== appState.listenerGender && (appState.specCtrl || appState.specResult)) {
           abortSpeculativePreThink();
         }
-        showToast(`تم تحديد صوت الموديل: ${appState.listenerGender === 'f' ? 'بنت' : 'راجل'}`);
+        showToast(`Model voice set: ${appState.listenerGender === 'f' ? 'Female' : 'Male'}`);
       }
     }
 
@@ -1641,11 +1654,11 @@ Classify "turnState" accurately into ONE of 3 states:
       if (!wrap || !prompt) return;
       if (active) {
         wrap.className = 'flex items-center gap-2 px-2.5 py-0.5 rounded-xl border border-teal-400/70 bg-teal-500/10 gender-attention transition';
-        prompt.textContent = 'اللي بيرد دلوقتي؟';
+        prompt.textContent = 'Who is replying now?';
         prompt.className = 'text-[11px] font-bold text-teal-300';
       } else {
         wrap.className = 'flex items-center gap-2 px-2 py-0.5 rounded-xl border border-transparent transition';
-        prompt.textContent = 'صوت الموديل:';
+        prompt.textContent = 'Model voice:';
         prompt.className = 'text-[11px] font-semibold text-slate-400';
       }
       syncTopChromeOffset();
@@ -1657,7 +1670,7 @@ Classify "turnState" accurately into ONE of 3 states:
       setLoopStatus(stepTitle, 'error');
       const bar = document.getElementById('error-retry-bar');
       document.getElementById('error-retry-title').textContent = stepTitle;
-      document.getElementById('error-retry-detail').textContent = detailMessage || 'حدث خطأ غير متوقع، يمكنك إعادة المحاولة الآن.';
+      document.getElementById('error-retry-detail').textContent = detailMessage || 'An unexpected error occurred. You can retry now.';
       const btn = document.getElementById('btn-universal-retry');
       if (appState.lastFailedAction) btn.classList.remove('hidden');
       else btn.classList.add('hidden');
@@ -1688,7 +1701,7 @@ Classify "turnState" accurately into ONE of 3 states:
       const row = document.getElementById('timing-list');
       if (!row) return;
       const item = document.createElement('li');
-      item.textContent = label + ' · ' + ((performance.now() - started) / 1000).toFixed(1) + ' ث';
+      item.textContent = label + ' · ' + ((performance.now() - started) / 1000).toFixed(1) + ' s';
       row.prepend(item);
       while (row.children.length > 12) row.lastElementChild.remove();
     }
@@ -1709,7 +1722,7 @@ Classify "turnState" accurately into ONE of 3 states:
         return await operation(controller.signal);
       } catch (error) {
         if (controller.signal.aborted && !parent?.aborted) {
-          throw new Error('انتهت مهلة الخدمة. أعد المحاولة أو اختر موديلاً أسرع.');
+          throw new Error('The service timed out. Retry or pick a faster model.');
         }
         throw error;
       } finally {
@@ -1782,14 +1795,14 @@ Classify "turnState" accurately into ONE of 3 states:
       document.getElementById('cfg-master-prompt').value = s.masterPrompt || DEFAULT_MASTER_PROMPT;
       document.getElementById('header-model-badge').textContent = s.model;
       document.getElementById('header-11-badge').textContent = s.elevenModel;
-      document.getElementById('btn-speak-label').textContent = 'نطق بصوتي';
+      document.getElementById('btn-speak-label').textContent = 'Speak with my voice';
     }
 
     function toggleAudioTagsOption(enabled) {
       document.getElementById('cfg-enable-audio-tags').checked = Boolean(enabled);
       document.getElementById('workspace-audio-tags-toggle').checked = Boolean(enabled);
       saveSettingsSilent();
-      showToast(enabled ? 'تم تفعيل تاجات المشاعر والأصوات' : 'تم إيقاف تاجات المشاعر والأصوات');
+      showToast(enabled ? 'Emotion and sound tags enabled' : 'Emotion and sound tags disabled');
     }
 
     function buildSettingsFromUI() {
@@ -1821,9 +1834,9 @@ Classify "turnState" accurately into ONE of 3 states:
       document.getElementById('workspace-audio-tags-toggle').checked = s.enableAudioTags;
       document.getElementById('header-model-badge').textContent = s.model;
       document.getElementById('header-11-badge').textContent = s.elevenModel;
-      document.getElementById('btn-speak-label').textContent = 'نطق بصوتي';
+      document.getElementById('btn-speak-label').textContent = 'Speak with my voice';
       switchView('workspace');
-      showToast('تم حفظ الإعدادات بنجاح');
+      showToast('Settings saved');
     }
 
     function saveSettingsSilent() {
@@ -1832,7 +1845,7 @@ Classify "turnState" accurately into ONE of 3 states:
 
     function resetMasterPrompt() {
       document.getElementById('cfg-master-prompt').value = DEFAULT_MASTER_PROMPT;
-      showToast('تم استرجاع البرومبت الرسمي الافتراضي');
+      showToast('Default official prompt restored');
     }
 
     function toggleSecret(id, btn) {
@@ -1976,7 +1989,7 @@ Classify "turnState" accurately into ONE of 3 states:
         if (!m) return;
         const line = m[1].toLowerCase();
         if (!keys.some(k => line.includes(k)) && typeof showToast === 'function') {
-          showToast('تنبيه: "Decided mainly by" مش على أولوية السيناريو (' + pm.split('>')[0].trim() + ') - راجعه', true);
+          showToast('Warning: "Decided mainly by" does not match the scenario priority (' + pm.split('>')[0].trim() + ') - please review', true);
         }
       } catch (e) {}
     }
@@ -2189,7 +2202,7 @@ Classify "turnState" accurately into ONE of 3 states:
         renderAudioQASummary();
         updateTimerUI();
         activateStage(appState.activeStage, false);
-        showToast('تم استرجاع تسجيلات وجلسة التاسك الحالية تلقائياً');
+        showToast('Current task recordings and session restored automatically');
       } catch (_) {}
     }
 
@@ -2360,7 +2373,7 @@ Classify "turnState" accurately into ONE of 3 states:
 
     function playTurnRecording(model, turnIdx, seekSec = 0) {
       const turn = appState.transcripts[model]?.[turnIdx];
-      if (!turn || !turn.audioUrl) { showToast('لا يوجد تسجيل صوتي محفوظ لهذا الدور', true); return; }
+      if (!turn || !turn.audioUrl) { showToast('No saved audio for this turn', true); return; }
       const key = `${model}_${turnIdx}`;
       const player = appState.reviewAudio;
       if (appState.playingKey === key && !player.paused && seekSec === 0) {
@@ -2405,7 +2418,7 @@ Classify "turnState" accurately into ONE of 3 states:
     function extractJsonObject(raw) {
       const i = raw.indexOf('{');
       const j = raw.lastIndexOf('}');
-      if (i < 0 || j <= i) throw new Error('رد الموديل لم يرجع JSON سليم');
+      if (i < 0 || j <= i) throw new Error('The model did not return valid JSON');
       return JSON.parse(raw.slice(i, j + 1));
     }
 
@@ -2417,14 +2430,14 @@ Classify "turnState" accurately into ONE of 3 states:
     }
 
     async function callLLM(userPrompt, options = {}) {
-      const label = options.includeImage ? 'تحليل صورة المهمة' : options.mode === 'eval' ? 'كتابة التقييم' : 'طلب النموذج';
+      const label = options.includeImage ? 'Task image analysis' : options.mode === 'eval' ? 'Writing the evaluation' : 'Model request';
       return timed(label, () => withDeadline(options.mode === 'eval' ? 90000 : 40000, options.signal,
         signal => requestModel(userPrompt, { ...options, signal })));
     }
 
     async function requestModel(userPrompt, { includeImage = false, audioPart = null, mode = 'turn', expectJson = true, signal = null } = {}) {
       const cfg = getSettings();
-      if (!cfg.aiKey) throw new Error('أدخل API Key في الإعدادات أولاً');
+      if (!cfg.aiKey) throw new Error('Enter an API Key in Settings first');
 
       if (cfg.provider === 'openai') {
         const content = [{ type: 'text', text: userPrompt }];
@@ -2492,7 +2505,7 @@ Classify "turnState" accurately into ONE of 3 states:
             const j = await res.json();
             const textParts = (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought && p.text);
             const fullText = textParts.map(p => p.text).join('').trim();
-            if (mIdx > 0) showToast('تم استخدام الموديل الاحتياطي ' + mdl);
+            if (mIdx > 0) showToast('Fallback model used: ' + mdl);
             return { data: expectJson ? extractJsonObject(fullText) : fullText, usedModel: mdl };
           }
 
@@ -2507,28 +2520,28 @@ Classify "turnState" accurately into ONE of 3 states:
           break;
         }
       }
-      throw primaryErr || lastErr || new Error('فشل الاتصال بـ Gemini');
+      throw primaryErr || lastErr || new Error('Failed to connect to Gemini');
     }
 
     async function testLLMConnection() {
       saveSettingsSilent();
       try {
-        showToast('جاري اختبار الاتصال بالموديل...');
+        showToast('Testing the model connection...');
         const { usedModel } = await callLLM('Reply with strictly {"status":"ok"}', { expectJson: true });
         clearErrorRetry();
-        showToast(`تم الاتصال بنجاح (${usedModel || getSettings().model})`);
+        showToast(`Connected successfully (${usedModel || getSettings().model})`);
       } catch (e) {
-        registerError('فشل اختبار الاتصال بالـ AI', e.message, () => testLLMConnection());
+        registerError('AI connection test failed', e.message, () => testLLMConnection());
       }
     }
 
     async function fetchGeminiModels() {
       if (document.getElementById('cfg-provider').value !== 'gemini') {
-        showToast('اختر Gemini لجلب قائمة موديلاته', true);
+        showToast('Choose Gemini to fetch its model list', true);
         return;
       }
       const key = document.getElementById('cfg-ai-key').value.trim();
-      if (!key) { showToast('أدخل Gemini API Key أولاً', true); return; }
+      if (!key) { showToast('Enter the Gemini API Key first', true); return; }
       try {
         const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', { headers: { 'x-goog-api-key': key } });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -2537,16 +2550,16 @@ Classify "turnState" accurately into ONE of 3 states:
           .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
           .map(m => m.name.replace(/^models\//, ''))
           .filter(m => !/gemini-(1\.0|1\.5|2\.0|2\.5)/i.test(m));
-        if (!models.length) throw new Error('لم يتم العثور على موديلات فعّالة');
+        if (!models.length) throw new Error('No active models found');
         const sel = document.getElementById('cfg-model-select');
         sel.innerHTML = models.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
         const custom = document.getElementById('cfg-model-custom');
         if (models.includes(custom.value)) sel.value = custom.value;
         else custom.value = sel.value;
         clearErrorRetry();
-        showToast(`تم جلب ${models.length} موديل فعّال من Google API`);
+        showToast(`Fetched ${models.length} active models from the Google API`);
       } catch (e) {
-        registerError('تعذر جلب قائمة الموديلات', e.message, () => fetchGeminiModels());
+        registerError('Could not fetch the model list', e.message, () => fetchGeminiModels());
       }
     }
 
@@ -2567,7 +2580,7 @@ Classify "turnState" accurately into ONE of 3 states:
 
     async function requestVoice(text, isNonVerbal, signal) {
       const cfg = getSettings();
-      if (!cfg.elevenKey || !cfg.voiceId) throw new Error('أدخل ElevenLabs API Key و Voice ID في الإعدادات أولاً');
+      if (!cfg.elevenKey || !cfg.voiceId) throw new Error('Enter the ElevenLabs API Key and Voice ID in Settings first');
       const allowTags = cfg.enableAudioTags !== false;
       const guarded = isNonVerbal ? String(text || '').trim() : applyArabicGenderGuard(text, appState.userGender, appState.listenerGender);
       const cleaned = isNonVerbal ? guarded : cleanTextForElevenLabs(guarded, cfg.elevenModel, allowTags);
@@ -2645,11 +2658,11 @@ Classify "turnState" accurately into ONE of 3 states:
       };
       appState.currentTurnAutoEvents.push(eventRecord);
 
-      setLoopStatus(`تم تنفيذ (${act.label}) تلقائياً — جاري تسجيل رد فعل الموديل`, 'listening');
-      document.getElementById('rec-status-title').textContent = `تم تنفيذ: ${act.label} عند ${eventRecord.timeLabel} — مستمر في التسجيل...`;
+      setLoopStatus(`Ran (${act.label}) automatically. Recording the model’s reaction`, 'listening');
+      document.getElementById('rec-status-title').textContent = `Ran: ${act.label} at ${eventRecord.timeLabel}. Still recording...`;
 
       overlay.onended = () => {
-        if (appState.isRecording) setLoopStatus(`جاري الاستماع لرد فعل Model ${appState.activeModel} بعد (${act.label})`, 'listening');
+        if (appState.isRecording) setLoopStatus(`Listening to Model ${appState.activeModel}’s reaction after (${act.label})`, 'listening');
       };
       try { await overlay.play(); } catch (_) {}
     }
@@ -2674,7 +2687,7 @@ Classify "turnState" accurately into ONE of 3 states:
         const cancel = () => finish();
         appState.cancelSegment = cancel;
         audio.onended = cancel;
-        audio.onerror = () => finish(new Error('تعذر تشغيل ملف الصوت'));
+        audio.onerror = () => finish(new Error('Could not play the audio file'));
         audio.src = url;
         audio.play().catch(finish);
       });
@@ -2695,7 +2708,7 @@ Classify "turnState" accurately into ONE of 3 states:
     async function speakTextElevenLabs(text, onFinishedCallback = null) {
       const cfg = getSettings();
       if (!cfg.elevenKey || !cfg.voiceId) {
-        registerError('مفاتيح ElevenLabs غير مكتملة', 'أدخل ElevenLabs API Key و Voice ID في الإعدادات ثم أعد المحاولة.', () => speakTextElevenLabs(text, onFinishedCallback));
+        registerError('ElevenLabs keys are incomplete', 'Enter the ElevenLabs API Key and Voice ID in Settings, then retry.', () => speakTextElevenLabs(text, onFinishedCallback));
         return;
       }
 
@@ -2705,8 +2718,8 @@ Classify "turnState" accurately into ONE of 3 states:
       const myToken = ++appState.speechAbortToken;
       appState.cancelSegment?.();
       const wave = document.getElementById('waveform-bars');
-      setLoopStatus(`جاري توليد الصوت عبر ${cfg.elevenModel}...`, 'tts');
-      document.getElementById('btn-speak-label').textContent = 'جاري التوليد...';
+      setLoopStatus(`Generating audio with ${cfg.elevenModel}...`, 'tts');
+      document.getElementById('btn-speak-label').textContent = 'Generating...';
 
       try {
         const pauseRegex = /\[PAUSE\s+([\d.]+)s?\]/gi;
@@ -2737,14 +2750,14 @@ Classify "turnState" accurately into ONE of 3 states:
             if (appState.speechAbortToken !== myToken) return;
             if (result.error) throw result.error;
             if (!result.blob) continue;
-            if (firstAudio) { reportTime('تجهيز أول مقطع صوت', synthesisStart); firstAudio = false; }
+            if (firstAudio) { reportTime('First audio chunk ready', synthesisStart); firstAudio = false; }
             wave.classList.add('speaking');
-            setLoopStatus('جاري التحدث الآن بصوتك المستنسخ', 'speaking');
-            document.getElementById('btn-speak-label').textContent = 'جاري التحدث...';
+            setLoopStatus('Speaking now with your cloned voice', 'speaking');
+            document.getElementById('btn-speak-label').textContent = 'Speaking...';
             await playSingleAudioBlob(result.blob, cfg, myToken);
           } else if (seg.kind === 'pause') {
             wave.classList.remove('speaking');
-            setLoopStatus(`وقفة تفكير تلقائية (${seg.seconds} ثوانٍ) لاختبار صبر الموديل...`, 'speaking');
+            setLoopStatus(`Automatic thinking pause (${seg.seconds}s) to test the model’s patience...`, 'speaking');
             appState.currentTurnAutoEvents.push({
               type: 'endpointing_pause',
               label: `Mid-Sentence Pause (${seg.seconds}s)`,
@@ -2758,26 +2771,26 @@ Classify "turnState" accurately into ONE of 3 states:
 
         if (appState.speechAbortToken !== myToken) return;
         wave.classList.remove('speaking');
-        document.getElementById('btn-speak-label').textContent = `نطق بصوتي (${cfg.elevenModel})`;
+        document.getElementById('btn-speak-label').textContent = `Speak with my voice (${cfg.elevenModel})`;
         if (typeof onFinishedCallback === 'function') onFinishedCallback();
       } catch (e) {
         if (appState.speechAbortToken !== myToken) return;
         wave.classList.remove('speaking');
-        document.getElementById('btn-speak-label').textContent = `نطق بصوتي (${cfg.elevenModel})`;
-        registerError('خطأ في توليد أو تشغيل الصوت (ElevenLabs)', e.message, () => speakTextElevenLabs(text, onFinishedCallback));
+        document.getElementById('btn-speak-label').textContent = `Speak with my voice (${cfg.elevenModel})`;
+        registerError('Error generating or playing audio (ElevenLabs)', e.message, () => speakTextElevenLabs(text, onFinishedCallback));
       }
     }
 
     async function speakCurrentScript() {
       const box = document.getElementById('current-script-box');
       const txt = applyArabicGenderGuard(box.value.trim(), appState.userGender, appState.listenerGender);
-      if (!txt) { showToast('لا يوجد نص لنطقه حالياً', true); return; }
+      if (!txt) { showToast('No text to speak right now', true); return; }
       box.value = txt;
       await speakTextElevenLabs(txt, () => {
         if (document.getElementById('auto-loop-toggle').checked) {
           startModelRecording();
         } else {
-          setLoopStatus('انتهى النطق — اضغط ابدأ الاستماع', 'idle');
+          setLoopStatus('Finished speaking. Press Start listening', 'idle');
         }
       });
     }
@@ -2785,17 +2798,17 @@ Classify "turnState" accurately into ONE of 3 states:
     async function testClonedVoice() {
       saveSettingsSilent();
       await speakTextElevenLabs('ده اختبار سريع لصوتك المستنسخ على موديل إليفن لابس، عشان نتأكد إن نطق مية وخمسين جنيه وكلمة API طالع مظبوط.', () => {
-        setLoopStatus('اختبار الصوت ناجح', 'idle');
+        setLoopStatus('Voice test passed', 'idle');
       });
     }
 
     function transcribeWithElevenLabsScribe(blob) {
-      return timed('تفريغ التسجيل', () => withDeadline(45000, null, signal => requestTranscription(blob, signal)));
+      return timed('Transcribing the recording', () => withDeadline(45000, null, signal => requestTranscription(blob, signal)));
     }
 
     async function requestTranscription(blob, signal) {
       const cfg = getSettings();
-      if (!cfg.elevenKey) throw new Error('أدخل مفتاح ElevenLabs لتفريغ التسجيل');
+      if (!cfg.elevenKey) throw new Error('Enter the ElevenLabs key to transcribe the recording');
       const fd = new FormData();
       fd.append('file', blob, 'model_reply.webm');
       fd.append('model_id', 'scribe_v1');
@@ -2805,7 +2818,7 @@ Classify "turnState" accurately into ONE of 3 states:
         headers: { 'xi-api-key': cfg.elevenKey },
         body: fd
       });
-      if (!res.ok) throw new Error('تعذر تفريغ التسجيل (' + res.status + ')');
+      if (!res.ok) throw new Error('Could not transcribe the recording (' + res.status + ')');
       const j = await res.json();
       return j.text || '';
     }
@@ -2844,7 +2857,7 @@ Classify "turnState" accurately into ONE of 3 states:
     function extendSilenceWait(ms = 5000) {
       if (!appState.isRecording) return;
       appState.extraWaitMs += ms;
-      showToast(`تم تمديد الانتظار +${Math.round(ms / 1000)} ثوانٍ`);
+      showToast(`Wait extended +${Math.round(ms / 1000)}s`);
     }
 
     function startSpeculativePreThink(mimeType) {
@@ -2857,7 +2870,7 @@ Classify "turnState" accurately into ONE of 3 states:
       appState.specValid = true;
       const snapshotBlob = new Blob([...appState.recChunks], { type: mimeType || 'audio/webm' });
 
-      setEndpointingHint('جاري فحص اكتمال كلام الموديل وتجهيز الرد الأنسب في الخلفية...', true, 'neutral');
+      setEndpointingHint('Checking whether the model has finished and preparing the best reply in the background...', true, 'neutral');
 
       appState.specPromise = (async () => {
         try {
@@ -2884,7 +2897,7 @@ Classify "turnState" accurately into ONE of 3 states:
     async function startModelRecording() {
       if (appState.isRecording) return;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        registerError('المايكروفون غير متاح', 'تأكد من فتح الموقع عبر رابط HTTPS (مثل GitHub Pages) وليس من مدير الملفات.', () => startModelRecording());
+        registerError('Microphone unavailable', 'Open the site over an HTTPS link (such as GitHub Pages), not from a file manager.', () => startModelRecording());
         return;
       }
 
@@ -2934,7 +2947,7 @@ Classify "turnState" accurately into ONE of 3 states:
             }
           } else {
             abortSpeculativePreThink();
-            setLoopStatus('التسجيل قصير جداً', 'idle');
+            setLoopStatus('Recording too short', 'idle');
           }
         };
 
@@ -2949,14 +2962,14 @@ Classify "turnState" accurately into ONE of 3 states:
         const quick = cfg.endpointingMode === 'quick';
         const isSmartAuto = cfg.endpointingMode !== 'manual' && document.getElementById('auto-loop-toggle').checked;
         const armedHint = appState.armedAction && !appState.armedAction.fired
-          ? ` — مبرمج تلقائياً: ${appState.armedAction.label} بعد ${appState.armedAction.triggerAfterSpeechSec}ث`
+          ? ` — auto-armed: ${appState.armedAction.label} after ${appState.armedAction.triggerAfterSpeechSec}s`
           : '';
-        const modeTag = isSmartAuto ? (quick ? ' (سريع ثلاثي الحالات)' : ' (ذكي ثلاثي الحالات)') : ' (يدوي — لن يرد إلا بأمرك)';
-        document.getElementById('rec-status-title').textContent = `جاري الاستماع لرد Model ${appState.activeModel}${modeTag}${armedHint}`;
+        const modeTag = isSmartAuto ? (quick ? ' (quick, three-state)' : ' (smart, three-state)') : ' (manual: replies only on your command)';
+        document.getElementById('rec-status-title').textContent = `Listening to Model ${appState.activeModel}${modeTag}${armedHint}`;
         document.getElementById('btn-start-listen').disabled = true;
         document.getElementById('btn-finish-listen').disabled = false;
         document.getElementById('btn-finish-close-model').disabled = false;
-        setLoopStatus(`جاري الاستماع لرد Model ${appState.activeModel}${armedHint}`, 'listening');
+        setLoopStatus(`Listening to Model ${appState.activeModel}${armedHint}`, 'listening');
 
         const dataArr = new Uint8Array(analyser.fftSize);
         let noiseFloor = 0.008;
@@ -3001,7 +3014,7 @@ Classify "turnState" accurately into ONE of 3 states:
 
               if (appState.specCtrl || appState.specResult) {
                 abortSpeculativePreThink();
-                setEndpointingHint('الموديل استكمل كلامه — مستمر في التسجيل بدون مقاطعة...', false, 'neutral');
+                setEndpointingHint('The model kept talking. Still recording without interrupting...', false, 'neutral');
               }
             } else if (modelHasSpoken) {
               const overlayCoolingDown = (now - appState.lastOverlayFiredAt) < 2500;
@@ -3019,28 +3032,28 @@ Classify "turnState" accurately into ONE of 3 states:
                     if (state === 'holding') {
                       targetWaitMs = 7000;
                       const rem = Math.max(1, Math.ceil((targetWaitMs + appState.extraWaitMs - silenceMs) / 1000));
-                      setEndpointingHint(`الموديل طلب مهلة يجهّز الرد — منتظر (${rem} ثوانٍ) قبل المتابعة التلقائية`, true, 'holding');
+                      setEndpointingHint(`The model asked for a moment. Waiting (${rem}s) before continuing automatically`, true, 'holding');
                     } else if (state === 'incomplete') {
                       targetWaitMs = quick ? 7500 : 9500;
                       const rem = Math.max(1, Math.ceil((targetWaitMs + appState.extraWaitMs - silenceMs) / 1000));
-                      setEndpointingHint(`كلام الموديل غير مكتمل — منتظر يكمل (${rem} ثوانٍ) أو اضغط "رد عليه الآن"`, true, 'holding');
+                      setEndpointingHint(`The model’s speech is incomplete. Waiting for it to finish (${rem}s) or press "Reply now"`, true, 'holding');
                     } else {
                       targetWaitMs = quick ? 2200 : 4500;
                       const rem = Math.max(1, Math.ceil((targetWaitMs + appState.extraWaitMs - silenceMs) / 1000));
-                      setEndpointingHint(`الكلام مكتمل والرد جاهز — سيرد تلقائياً خلال ${rem} ثوانٍ`, true, 'complete');
+                      setEndpointingHint(`Speech is complete and the reply is ready. Replying automatically in ${rem}s`, true, 'complete');
                     }
                   } else if (silenceMs >= (quick ? 1200 : 2200)) {
                     const rem = Math.max(1, Math.ceil((targetWaitMs + appState.extraWaitMs - silenceMs) / 1000));
-                    setEndpointingHint(`جاري فحص حالة كلام الموديل في الخلفية... (${rem} ثوانٍ)`, true, 'neutral');
+                    setEndpointingHint(`Checking the model’s speech in the background... (${rem}s)`, true, 'neutral');
                   }
 
                   if (silenceMs >= (targetWaitMs + appState.extraWaitMs) && appState.isRecording) {
-                    reportTime('انتظار نهاية الكلام', performance.now() - silenceMs);
+                    reportTime('Waiting for end of speech', performance.now() - silenceMs);
                     finishRecordingAndReply();
                     return;
                   }
                 } else if (silenceMs >= 2500) {
-                  setEndpointingHint('الموديل توقف عن الكلام — اضغط "رد عليه الآن" وقتما تقرر الرد', false, 'neutral');
+                  setEndpointingHint('The model stopped talking. Press "Reply now" whenever you decide to reply', false, 'neutral');
                 }
               }
             }
@@ -3061,7 +3074,7 @@ Classify "turnState" accurately into ONE of 3 states:
           document.getElementById('rec-timer').textContent = formatTime(elapsed);
         }, 90);
       } catch (e) {
-        registerError('تعذر فتح المايكروفون', e.message, () => startModelRecording());
+        registerError('Could not open the microphone', e.message, () => startModelRecording());
       }
     }
 
@@ -3105,7 +3118,7 @@ Classify "turnState" accurately into ONE of 3 states:
       }
       setEndpointingHint('', false);
       document.getElementById('rec-dot').className = 'w-2.5 h-2.5 rounded-full bg-slate-600';
-      document.getElementById('rec-status-title').textContent = 'الاستماع لصوت الموديل (Smart Endpointing)';
+      document.getElementById('rec-status-title').textContent = 'Listening to the model’s voice (Smart Endpointing)';
       document.getElementById('mic-level-bar').style.width = '4%';
       document.getElementById('rec-timer').textContent = '00:00';
       document.getElementById('btn-start-listen').disabled = false;
@@ -3116,12 +3129,12 @@ Classify "turnState" accurately into ONE of 3 states:
     function stopAllAudioAndMic() {
       appState.speechAbortToken++;
       appState.cancelSegment?.();
-      document.getElementById('btn-speak-label').textContent = `نطق بصوتي (${getSettings().elevenModel})`;
+      document.getElementById('btn-speak-label').textContent = `Speak with my voice (${getSettings().elevenModel})`;
       document.getElementById('tts-audio-player').pause();
       document.getElementById('overlay-audio-player').pause();
       document.getElementById('waveform-bars').classList.remove('speaking');
       cancelRecordingOnly();
-      setLoopStatus('متوقف', 'idle');
+      setLoopStatus('Stopped', 'idle');
     }
 
     function cleanAudioMime(m) {
@@ -3191,14 +3204,14 @@ Classify "turnState" accurately into ONE of 3 states:
       appState.loadingImage = true;
       activateStage('capture', false);
       try {
-        const { dataUrl, base64, mime } = await timed('تجهيز الصورة', () => compressImageFile(file));
+        const { dataUrl, base64, mime } = await timed('Preparing the image', () => compressImageFile(file));
         appState.imageBase64 = base64;
         appState.imageMime = mime;
         document.getElementById('screenshot-preview-img').src = dataUrl;
         document.getElementById('screenshot-preview-wrap').classList.remove('hidden');
         await analyzeTaskAndStartModelA();
       } catch (e) {
-        registerError('تعذر قراءة الصورة', e?.message || 'حاول اختيار الصورة مرة أخرى.', () => handleImageFile(file));
+        registerError('Could not read the image', e?.message || 'Try choosing the image again.', () => handleImageFile(file));
       } finally {
         appState.loadingImage = false;
       }
@@ -3214,12 +3227,12 @@ Classify "turnState" accurately into ONE of 3 states:
     // -------------------- STEP 1: ANALYZE SCREENSHOT & START MODEL A --------------------
     async function analyzeTaskAndStartModelA() {
       if (appState.isBusy) return;
-      if (!appState.imageBase64) { showToast('ارفع أو صوّر التاسك أولاً', true); return; }
+      if (!appState.imageBase64) { showToast('Upload or capture the task first', true); return; }
       stopAllAudioAndMic();
       appState.isBusy = true;
       document.getElementById('analyzing-overlay').classList.remove('hidden');
-      document.getElementById('analyzing-status-text').textContent = 'جاري تحليل التاسك وتوليد Turn 1...';
-      setLoopStatus('جاري تحليل صورة التاسك وتوليد أول رد...', 'thinking');
+      document.getElementById('analyzing-status-text').textContent = 'Analyzing the task and generating Turn 1...';
+      setLoopStatus('Analyzing the task image and generating the first reply...', 'thinking');
 
       try {
         const prompt = `Analyze the attached Live S2S task screenshot carefully.
@@ -3260,7 +3273,7 @@ Return STRICT JSON with these exact keys:
 
         const { data } = await callLLM(prompt, { includeImage: true });
         document.getElementById('analyzing-overlay').classList.add('hidden');
-        if (!data?.modelATurn1Script?.trim()) throw new Error('لم يصل نص بداية صالح');
+        if (!data?.modelATurn1Script?.trim()) throw new Error('No valid opening script was returned');
 
         // Normalize dual-track fallback fields
         data.userLanguage = data.userLanguage || data.language || '';
@@ -3301,15 +3314,15 @@ Return STRICT JSON with these exact keys:
         activateStage('console', true);
         persistSessionSnapshot();
 
-        showToast(`تم التحليل (لهجتك: ${data.userDialect || data.userLanguage} | الموديل: ${data.modelTargetDialect || data.modelTargetLanguage})`);
+        showToast(`Analysis done (your dialect: ${data.userDialect || data.userLanguage} | model: ${data.modelTargetDialect || data.modelTargetLanguage})`);
 
         if (document.getElementById('auto-loop-toggle').checked) {
           await speakCurrentScript();
         } else {
-          setLoopStatus('جاهز — اضغط نطق للبدء', 'idle');
+          setLoopStatus('Ready. Press Speak to start', 'idle');
         }
       } catch (e) {
-        registerError('خطأ في تحليل صورة التاسك', e.message, () => analyzeTaskAndStartModelA());
+        registerError('Error analyzing the task image', e.message, () => analyzeTaskAndStartModelA());
       } finally {
         appState.isBusy = false;
         document.getElementById('analyzing-overlay').classList.add('hidden');
@@ -3320,10 +3333,10 @@ Return STRICT JSON with these exact keys:
       const p = appState.taskProfile;
       if (!p) return;
       const modeLabels = {
-        standard: 'Standard (محادثة عادية)',
-        false_alarm_barge_in: 'Auto False-Alarm (إنذار كاذب تلقائي)',
-        verbal_barge_in: 'Auto Verbal Barge-In (مقاطعة كلامية تلقائية)',
-        endpointing_pause: 'Auto Endpointing Pause (وقفات تلقائية)'
+        standard: 'Standard (normal conversation)',
+        false_alarm_barge_in: 'Auto False-Alarm',
+        verbal_barge_in: 'Auto Verbal Barge-In',
+        endpointing_pause: 'Auto Endpointing Pause'
       };
       const uLang = p.userLanguage || p.language || '';
       const uDial = p.userDialect || p.dialect || '';
@@ -3360,7 +3373,7 @@ Return STRICT JSON with these exact keys:
 
     function copyCurrentScript() {
       const val = document.getElementById('current-script-box').value;
-      copyTextSafe(val, 'تم نسخ النص');
+      copyTextSafe(val, 'Text copied');
     }
 
     // -------------------- STEP 4: PROCESS AUDIO / TEXT -> NEXT TURN --------------------
@@ -3378,13 +3391,13 @@ Return STRICT JSON with these exact keys:
       appState.specResult = null;
       appState.specValid = false;
 
-      setLoopStatus(pendingSpecResult ? 'الرد جاهز مسبقاً — جاري حفظ التسجيل والنطق...' : `جاري تحليل ترددات الصوت وتجهيز رد Model ${m}...`, 'thinking');
+      setLoopStatus(pendingSpecResult ? 'Reply is already ready. Saving the recording and speaking...' : `Analyzing audio frequencies and preparing Model ${m}’s reply...`, 'thinking');
 
       try {
         const audioKey = `${m}_T${curTurn}_${Date.now()}`;
         const audioUrl = URL.createObjectURL(blob);
         const [dsp, data] = await Promise.all([
-          timed('فحص الصوت محلياً', () => analyzeRecordedAudioDSP(blob)),
+          timed('Local audio check', () => analyzeRecordedAudioDSP(blob)),
           (async () => {
             let resData = pendingSpecResult || null;
             if (!resData && pendingSpecPromise) {
@@ -3409,7 +3422,7 @@ Return STRICT JSON with these exact keys:
             }
 
             if (!resData) {
-              setLoopStatus('جاري تفريغ الصوت عبر ElevenLabs Scribe...', 'thinking');
+              setLoopStatus('Transcribing audio with ElevenLabs Scribe...', 'thinking');
               const transcribed = await transcribeWithElevenLabsScribe(blob);
               resData = await generateAdaptiveTurnFromText(transcribed || '[unintelligible audio]');
             }
@@ -3453,7 +3466,7 @@ Return STRICT JSON with these exact keys:
         });
       } catch (e) {
         registerError(
-          `خطأ في معالجة رد Model ${m} وتوليد الرد التالي`,
+          `Error processing Model ${m}’s reply and generating the next one`,
           e.message,
           () => processRecordedModelAudio(blob)
         );
@@ -3469,13 +3482,13 @@ Return STRICT JSON with these exact keys:
       const curTurn = appState.userTurns[m] || 1;
       const cfg = getSettings();
       clearInterval(appState.timerInterval);
-      setLoopStatus(`جاري حفظ وتفريغ آخر رد لـ Model ${m}...`, 'thinking');
+      setLoopStatus(`Saving and transcribing the last reply for Model ${m}...`, 'thinking');
 
       try {
         const audioKey = `${m}_T${curTurn}_FINAL_${Date.now()}`;
         const audioUrl = URL.createObjectURL(blob);
         const [dsp, { heard, audioCheck, detectedClusters }] = await Promise.all([
-          timed('فحص الصوت محلياً', () => analyzeRecordedAudioDSP(blob)),
+          timed('Local audio check', () => analyzeRecordedAudioDSP(blob)),
           (async () => {
             let finalHeard = '';
             let finalCheck = null;
@@ -3543,19 +3556,19 @@ Return STRICT JSON with these exact keys:
 
         if (m === 'A') {
           const banner = document.getElementById('transition-banner');
-          document.getElementById('transition-banner-msg').textContent = 'تم حفظ وتفريغ آخر رد لـ Model A بنجاح — اضغط لتجهيز Model B وقتما تشاء';
-          document.getElementById('btn-transition-action').textContent = 'إنهاء A وتجهيز B';
+          document.getElementById('transition-banner-msg').textContent = 'Model A’s last reply was saved and transcribed. Press to prepare Model B whenever you like';
+          document.getElementById('btn-transition-action').textContent = 'End A and prepare B';
           banner.classList.remove('hidden');
-          setLoopStatus('تم إنهاء وحفظ آخر رد لـ Model A — بانتظار قرارك لبدء Model B', 'idle');
-          showToast('تم حفظ وتفريغ آخر رد لـ Model A');
+          setLoopStatus('Model A ended and its last reply was saved. Waiting for you to start Model B', 'idle');
+          showToast('Model A’s last reply saved and transcribed');
           if (autoTransitionAfter) {
             appState.isBusy = false;
             await proceedTransitionToModelB();
             return;
           }
         } else {
-          setLoopStatus('تم إنهاء وحفظ آخر رد لـ Model B — جاهز للتقييم التلقائي', 'idle');
-          showToast('تم حفظ وتفريغ آخر رد لـ Model B');
+          setLoopStatus('Model B ended and its last reply was saved. Ready for auto evaluation', 'idle');
+          showToast('Model B’s last reply saved and transcribed');
           renderAudioQASummary();
           // AUTO-MINIMIZE Stage 2 & AUTO-MAXIMIZE Stage 3!
           activateStage('rating', true);
@@ -3568,7 +3581,7 @@ Return STRICT JSON with these exact keys:
         }
       } catch (e) {
         registerError(
-          `خطأ في حفظ وتفريغ آخر رد لـ Model ${m}`,
+          `Error saving and transcribing the last reply for Model ${m}`,
           e.message,
           () => processFinalModelReplyAudio(blob, autoTransitionAfter)
         );
@@ -3607,7 +3620,7 @@ Return STRICT JSON:
       appState.isBusy = true;
       const m = appState.activeModel;
       const curTurn = appState.userTurns[m] || 1;
-      setLoopStatus(`جاري تجهيز الرد التالي لـ Model ${m}...`, 'thinking');
+      setLoopStatus(`Preparing the next reply for Model ${m}...`, 'thinking');
       try {
         const data = await generateAdaptiveTurnFromText(replyText);
         if (Array.isArray(data.detectedClusters)) {
@@ -3616,7 +3629,7 @@ Return STRICT JSON:
         await commitTurnAndSpeak(replyText, data, null);
       } catch (e) {
         registerError(
-          `خطأ في توليد الرد التالي لـ Model ${m}`,
+          `Error generating the next reply for Model ${m}`,
           e.message,
           () => submitModelReplyText(replyText)
         );
@@ -3788,11 +3801,11 @@ Return STRICT JSON:
         const msg = document.getElementById('transition-banner-msg');
         const btn = document.getElementById('btn-transition-action');
         if (m === 'A') {
-          msg.textContent = 'تم استيفاء مدة وأهداف Model A — يمكنك إنهاء A (مع حفظ آخر رد) وتجهيز Model B';
-          btn.textContent = 'إنهاء A وتجهيز B';
+          msg.textContent = 'Model A duration and goals are met. You can end A (last reply is saved) and prepare Model B';
+          btn.textContent = 'End A and prepare B';
         } else {
-          msg.textContent = 'تم استيفاء مدة وأهداف Model B — يمكنك إنهاء B والتقييم التلقائي';
-          btn.textContent = 'إنهاء B والتقييم التلقائي';
+          msg.textContent = 'Model B duration and goals are met. You can end B and run the auto evaluation';
+          btn.textContent = 'End B and auto evaluate';
         }
         banner.classList.remove('hidden');
       }
@@ -3808,18 +3821,18 @@ Return STRICT JSON:
       if (document.getElementById('auto-loop-toggle').checked) {
         await speakCurrentScript();
       } else {
-        setLoopStatus(`جاهز لـ Turn ${nextTurn}`, 'idle');
+        setLoopStatus(`Ready for Turn ${nextTurn}`, 'idle');
       }
     }
 
     // -------------------- STEP 5: TRANSITION MODEL A -> MODEL B -> AUTO EVALUATION --------------------
     async function generateModelBOpening() {
-      if (!appState.taskProfile) { setLoopStatus('Model B جاهز', 'idle'); return; }
+      if (!appState.taskProfile) { setLoopStatus('Model B ready', 'idle'); return; }
       appState.isBusy = true;
       clearArmedAction();
       appState.currentTurnAutoEvents = [];
       clearInterval(appState.timerInterval);
-      setLoopStatus('جاري تجهيز بداية جديدة ومختلفة لـ Model B (لن يبدأ الكلام تلقائياً)...', 'thinking');
+      setLoopStatus('Preparing a new, different opening for Model B (it will not start speaking automatically)...', 'thinking');
 
       try {
         const p = appState.taskProfile;
@@ -3856,15 +3869,15 @@ Return STRICT JSON:
   }
 }`;
         const { data } = await callLLM(prompt);
-        setCurrentScriptUI(data.modelBTurn1Script, data.arabicTranslation, 'Model B — Turn 1 (جاهز للبدء يدوياً)');
+        setCurrentScriptUI(data.modelBTurn1Script, data.arabicTranslation, 'Model B — Turn 1 (ready to start manually)');
         if (data.autonomousAction && data.autonomousAction.type !== 'none') {
           preCacheAutonomousAction(data.autonomousAction);
         }
         document.getElementById('model-b-ready-banner').classList.remove('hidden');
-        setLoopStatus('Model B جاهز — جهّز اللابتوب وعندما تكون جاهزاً اضغط "ابدأ المحادثة مع Model B الآن"', 'idle');
-        showToast('تم تجهيز Model B — اضغط ابدأ وقتما تجهز');
+        setLoopStatus('Model B is ready. Set up the laptop and, when ready, press "Start the conversation with Model B now"', 'idle');
+        showToast('Model B is prepared. Press Start when you are ready');
       } catch (e) {
-        registerError('خطأ في توليد بداية Model B', e.message, () => generateModelBOpening());
+        registerError('Error generating Model B’s opening', e.message, () => generateModelBOpening());
       } finally {
         appState.isBusy = false;
       }
@@ -3930,7 +3943,7 @@ Return STRICT JSON:
       const titleEl = document.getElementById('transcript-model-title');
       titleEl.textContent = `Model ${appState.activeModel}`;
       titleEl.className = isA ? 'text-teal-300' : 'text-indigo-300';
-      document.getElementById('btn-quick-switch-b').textContent = isA ? 'الانتقال إلى B' : 'إنهاء والتقييم';
+      document.getElementById('btn-quick-switch-b').textContent = isA ? 'Move to B' : 'End and evaluate';
     }
 
     function startStopwatch() {
@@ -3962,20 +3975,20 @@ Return STRICT JSON:
       const m = appState.activeModel;
       const list = appState.transcripts[m];
       if (!list.length) {
-        feed.innerHTML = '<div class="text-center py-8 text-xs text-slate-500">لا توجد ردود مسجلة في هذا الموديل بعد.</div>';
+        feed.innerHTML = '<div class="text-center py-8 text-xs text-slate-500">No replies recorded for this model yet.</div>';
         return;
       }
       feed.innerHTML = list.map((t, idx) => {
         const key = `${m}_${idx}`;
         const isPlaying = appState.playingKey === key && !appState.reviewAudio.paused;
         const dsp = t.dsp;
-        const genderLabel = t.resolvedGender === 'female' ? 'بنت' : t.resolvedGender === 'male' ? 'راجل' : '';
+        const genderLabel = t.resolvedGender === 'female' ? 'Female' : t.resolvedGender === 'male' ? 'Male' : '';
         const pitchStr = dsp?.pitchHz ? ` ${dsp.pitchHz}Hz` : '';
         const qaBar = t.audioUrl ? `
           <div class="mt-2.5 pt-2 border-t border-slate-800/80 space-y-1.5">
             <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
               <button type="button" onclick="playTurnRecording('${m}', ${idx}, 0)" class="px-2.5 py-1 rounded-lg bg-studio-850 hover:bg-studio-800 border border-slate-700 text-teal-300 font-sans font-semibold transition">
-                ${isPlaying ? 'إيقاف الصوت' : 'تشغيل الرد'} ${dsp?.durationSec ? `(${dsp.durationSec}s)` : ''}
+                ${isPlaying ? 'Stop audio' : 'Play reply'} ${dsp?.durationSec ? `(${dsp.durationSec}s)` : ''}
               </button>
               ${genderLabel ? `<span class="px-2 py-0.5 rounded bg-studio-900 border border-slate-800 text-slate-300 font-sans">${genderLabel}${pitchStr}</span>` : ''}
               ${dsp?.latencySec != null ? `<span class="px-2 py-0.5 rounded bg-studio-900 border border-slate-800 text-slate-400">Lat ${dsp.latencySec}s</span>` : ''}
@@ -4092,17 +4105,17 @@ Flagged Error Cluster: [List exact checked clusters with model names, e.g., "Wro
     async function autoEvaluateAndGenerateRationale() {
       const btn = document.getElementById('btn-auto-eval');
       if (!getSettings().aiKey) {
-        showToast('أدخل Gemini API Key في الإعدادات أولاً', true);
+        showToast('Enter the Gemini API Key in Settings first', true);
         return;
       }
       if (!appState.transcripts.A.length && !appState.transcripts.B.length) {
-        showToast('لا توجد محادثات مسجلة لتقييمها بعد', true);
+        showToast('No recorded conversations to evaluate yet', true);
         return;
       }
 
       btn.disabled = true;
       btn.textContent = 'Evaluating Both Models & Writing Rationale...';
-      setLoopStatus('جاري تقييم Model A و Model B تلقائياً وكتابة الـ Rationale...', 'thinking');
+      setLoopStatus('Auto evaluating Model A and Model B and writing the Rationale...', 'thinking');
 
       try {
         const evalCtx = buildEvaluationContextText();
@@ -4168,10 +4181,10 @@ Return STRICT JSON:
         }
         updateStepperAndBadges();
         persistSessionSnapshot();
-        setLoopStatus('تم التقييم التلقائي وكتابة الـ Rationale بنجاح', 'idle');
-        showToast('تم تقييم المحادثتين وتحديد الـ Error Clusters والـ Rationale');
+        setLoopStatus('Auto evaluation done and Rationale written', 'idle');
+        showToast('Both conversations evaluated; Error Clusters and Rationale set');
       } catch (e) {
-        registerError('تعذر إتمام التقييم التلقائي', e.message, () => autoEvaluateAndGenerateRationale());
+        registerError('Could not complete the auto evaluation', e.message, () => autoEvaluateAndGenerateRationale());
       } finally {
         btn.disabled = false;
         btn.textContent = 'Auto-Evaluate Both Models & Write Rationale';
@@ -4192,10 +4205,10 @@ Return STRICT JSON:
 
       btn.disabled = true;
       btn.textContent = 'Updating Rationale...';
-      setLoopStatus('جاري تحديث الـ Rationale حسب اختياراتك...', 'thinking');
+      setLoopStatus('Updating the Rationale to match your selections...', 'thinking');
       try {
         const miss = ['nea','utility','cd','aq','tsA','tsB','overall'].filter(k => !appState.ratings[k]);
-        if (miss.length) { showToast('اختار كل التقييمات الأول (ناقص: ' + miss.join(', ') + ')', true); btn.disabled = false; btn.textContent = 'Update Rationale from My Selected Ratings'; setLoopStatus('بانتظار اختيار التقييمات', 'idle'); return; }
+        if (miss.length) { showToast('Select all ratings first (missing: ' + miss.join(', ') + ')', true); btn.disabled = false; btn.textContent = 'Update Rationale from My Selected Ratings'; setLoopStatus('Waiting for ratings to be selected', 'idle'); return; }
       } catch (e) {}
 
       try {
@@ -4238,10 +4251,10 @@ Evidence: Evaluated across all recorded turns for Model A and Model B.
 Flagged Error Cluster: ${checkedClustersSummaryFull}`;
         }
         updateStepperAndBadges();
-        setLoopStatus('تم تحديث الـ Rationale بنجاح', 'idle');
-        showToast('تم تحديث الـ Rationale حسب اختياراتك');
+        setLoopStatus('Rationale updated', 'idle');
+        showToast('Rationale updated to match your selections');
       } catch (e) {
-        registerError('تعذر تحديث الـ Rationale', e.message, () => generateOfficialRationale());
+        registerError('Could not update the Rationale', e.message, () => generateOfficialRationale());
       } finally {
         btn.disabled = false;
         btn.textContent = 'Update Rationale from My Selected Ratings';
@@ -4250,7 +4263,7 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
 
     function copyRationale() {
       const val = document.getElementById('rationale-output').value;
-      copyTextSafe(val, 'تم نسخ الـ Rationale');
+      copyTextSafe(val, 'Rationale copied');
     }
 
     async function resetCurrentTask() {
@@ -4286,7 +4299,7 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
       document.getElementById('screenshot-preview-wrap').classList.add('hidden');
       document.getElementById('transition-banner').classList.add('hidden');
       document.getElementById('model-b-ready-banner').classList.add('hidden');
-      document.getElementById('meta-bucket').textContent = 'بانتظار الصورة';
+      document.getElementById('meta-bucket').textContent = 'Waiting for image';
       document.getElementById('meta-title').textContent = '—';
       document.getElementById('meta-exec-mode').textContent = '—';
       document.getElementById('meta-priority').textContent = '—';
@@ -4298,8 +4311,8 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
       document.getElementById('current-script-box').value = '';
       document.getElementById('translation-wrap').classList.add('hidden');
       document.getElementById('rationale-output').value = '';
-      document.getElementById('active-turn-label').textContent = 'Model A — جاهز';
-      document.getElementById('stage-summary-capture').textContent = 'صوّر الشاشة بالكاميرا أو ارفع صورة أو الصق عبر Ctrl+V للبدء الفوري';
+      document.getElementById('active-turn-label').textContent = 'Model A — ready';
+      document.getElementById('stage-summary-capture').textContent = 'Photograph the screen, upload an image, or paste with Ctrl+V to start right away';
 
       updateModelTabsUI();
       renderTranscript();
@@ -4308,8 +4321,8 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
       renderAudioQASummary();
       updateTimerUI();
       activateStage('capture', true);
-      setLoopStatus('في الانتظار — صوّر التاسك للبدء', 'idle');
-      showToast('تم تصفير التاسك ومسح تسجيلات الجلسة');
+      setLoopStatus('Waiting. Capture a task to start', 'idle');
+      showToast('Task reset and session recordings cleared');
     }
 
     // -------------------- INIT --------------------
@@ -4325,7 +4338,7 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
     restoreSessionSnapshot();
     syncTopChromeOffset();
     if (!getSettings().aiKey) {
-      showToast('اضغط على "الإعدادات" لإدخال مفاتيح API لأول مرة');
+      showToast('Open "Settings" to enter your API keys for the first time');
     }
   </script>
 
