@@ -1138,7 +1138,16 @@ EDGE CASES (official guideline rules):
 - Conversational Dynamics may be Skip when it truly does not apply.
 - Severity scale for clusters: Minor, Moderate, Major, Catastrophic. Use the severities the user selected when given.
 - "Decided mainly by" must follow the scenario priority (IQ: Utility; EQ: Naturalness / Engagement / Aesthetics; CD: Conversational Dynamics) unless a clearly higher-ranked failure decided it.
-- Problems that fit no listed cluster: add the hashtag #newerror with a short description.`;
+- Problems that fit no listed cluster: add the hashtag #newerror with a short description.
+CALIBRATION RULES (decision logic only, learned from the user's reviewed cases; they change how you decide, never how the output is worded):
+C1. DEFECT-TO-CATEGORY MAP: echo or trailing reverb on the model voice -> Audio Quality defect "Reverb / Echo". Audio that stops mid-sentence -> Audio Quality defect "Cut-Off Speech". A response delay of about 4 seconds or more (model-attributed) -> cluster "Latency" and a Conversational Dynamics difference, never an Audio Quality defect. The model starting to speak while the user is still speaking -> cluster "Interrupted User" and a Conversational Dynamics difference. Replying in a language other than the requested one -> cluster "Wrong Language" and a Task Success difference. Each observed problem is counted once under its own category; one event may also affect another category only as described below.
+C2. KNOCK-ON EFFECTS: a Cut-Off Speech that leaves the answer unfinished also lowers Utility (incomplete information), Conversational Dynamics (unfinished turn, exchange not recovered) and Naturalness for that model, and makes its Task Success Partial. Echo lowers Audio Quality only (clarity), unless it hides speech.
+C3. TASK SUCCESS (Pass / Partial / Fail): Pass = the task was completed without disruption. Partial = the task was mostly covered but one or more clear defects disrupted it (for example repeated echo plus long delays, repeated interruptions in a content test, an answer cut off mid-way), or a language error that was fixed after the first reminder or on its own. Fail = the core requirement was not met, for example a wrong language that was NOT fixed after the reminder and kept coming back. In an endpointing or turn-taking test, interruptions are scored in Conversational Dynamics and the cluster; Task Success stays Pass when the task itself was completed.
+C4. WHAT DECIDES FIRST (by test type): content (IQ) tests: Utility first; if Utility is a tie, the next deciders are Audio Quality and Conversational Dynamics (whichever shows a real difference). A defect that breaks the answer itself (cut-off) acts together with Utility as the decider. Endpointing / turn-taking tests (including EQ ones): Conversational Dynamics decides first; a warmer or friendlier voice only wins Naturalness and does not change the overall pick. Language tests: Task Success decides first; the other categories may be ties when content, turn-taking and voice are similar.
+C5. OVERALL PREFERENCE: pick the model that wins the deciding category of the test type; if that is a tie, use the next category with a real difference in the order above. Naturalness / Engagement is a tie-breaker only and does not outweigh Audio Quality, latency, interruptions or an unfinished answer. Overall may go to a model that loses Naturalness.
+C6. TIES AND SKIP: when both models are equal in a category (both useful, both clean, no turn-taking difference, same wrong-language outcome) record a tie and add nothing invented. Do not manufacture a difference.
+C7. CLUSTERS: flag a cluster on the model that caused it, naming each turn where it happened. If both models made the same error (for example Wrong Language), flag it on both with their own turns. Latency is flagged separately from audio defects.
+C8. EVIDENCE SHAPE (structured findings): every finding gives what happened, where (turn number and, for audio, the time range inside that clip in seconds, or the approximate second for an interruption or delay) and why it matters. Keep it as findings with evidence; do not add extra prose, set phrases or a fixed narrative template.`;
     const RATIONALE_SECTIONS = ['Overall Preference:', 'Decided mainly by:', 'Reasoning:', 'Utility:', 'Audio Quality:', 'Conversational Dynamics:', 'Naturalness / Engagement / Aesthetics:', 'Task Success:', 'Evidence:', 'Flagged Error Cluster:'];
     function sanitizeRationale(text) {
       let out = String(text == null ? '' : text);
@@ -1939,7 +1948,32 @@ Classify "turnState" accurately into ONE of 3 states:
       syncTopChromeOffset();
     }
 
+    function langIsArabic(l) { return /arab|عرب|مصر|egypt|masri|مصري/i.test(String(l || '')); }
+    function languageAdapter() {
+      try {
+        const p = appState.taskProfile;
+        if (!p) {
+          return 'LANGUAGE ADAPTER: Take the languages ONLY from the task card (any language: Italian, German, Vietnamese, English, French, Arabic, etc.). The Arabic-only rules in these instructions (Arabic diacritics, Arabic address words, Egyptian dialect forms, Arabic number words) apply ONLY when the language being written is Arabic. For any other language, write in the natural everyday spoken register of that language and apply the equivalent common-sense rules: spell out numbers as spoken words in that language, correct grammatical gender and politeness forms of that language, no address words or titles at the start, and never mix in Arabic script. '+'EGYPTIAN STYLE GUIDE (applies only when the user speaks Egyptian Arabic; rhythm and vocabulary only, never copy any sentence from any source): write like a real Egyptian talking, not like a text. Mix two rhythms: (1) flowing first-person sentences that connect ideas with words like \"و\", \"عشان كده\", \"بس\", \"يعني\", \"لما\" and explain a thought step by step, and (2) short back-and-forth spoken lines for quick questions and reactions. Use everyday Egyptian words such as \"كتير\", \"النهارده\", \"دلوقتي\", \"عشان\", \"اللي\", \"لما\", \"ده/دي\". Spelling must stay clean and consistent: normal spaces between words, no stretched letters, no chat-style spellings, one spelling per word. Keep it simple, natural and warm, with no formal written-Arabic phrases mixed in.';
+        }
+        const uL = p.userLanguage || p.language || '';
+        const mL = p.modelTargetLanguage || p.language || '';
+        if (langIsArabic(uL)) return /egypt|مصر|masri|مصري/i.test(String(p.userDialect || p.dialect || uL)) ? 'EGYPTIAN STYLE GUIDE (applies only when the user speaks Egyptian Arabic; rhythm and vocabulary only, never copy any sentence from any source): write like a real Egyptian talking, not like a text. Mix two rhythms: (1) flowing first-person sentences that connect ideas with words like \"و\", \"عشان كده\", \"بس\", \"يعني\", \"لما\" and explain a thought step by step, and (2) short back-and-forth spoken lines for quick questions and reactions. Use everyday Egyptian words such as \"كتير\", \"النهارده\", \"دلوقتي\", \"عشان\", \"اللي\", \"لما\", \"ده/دي\". Spelling must stay clean and consistent: normal spaces between words, no stretched letters, no chat-style spellings, one spelling per word. Keep it simple, natural and warm, with no formal written-Arabic phrases mixed in.' : '';
+        return 'LANGUAGE ADAPTER (the user speaks ' + (uL || 'the task language') + (p.userDialect ? ' - ' + p.userDialect : '') + '; the model must answer in ' + (mL || uL || 'the task language') + (p.modelTargetDialect ? ' - ' + p.modelTargetDialect : '') + '): write "nextUserScript" and every script ONLY in ' + (uL || 'the task language') + ', in the natural everyday spoken register of native speakers (not translated-sounding, not formal written style). The Arabic-only rules above (Arabic diacritics, Arabic address words, Egyptian forms, Arabic number words) do NOT apply here. Instead: spell out numbers, times, dates and prices as spoken words in this language; use correct grammatical gender agreement and the right politeness form (such as tu/Lei, du/Sie, tu/vous) for the speaker and the listener where this language marks them; use no title or address term, especially at the start; add no accent marks or pronunciation marks beyond normal spelling; keep foreign brand names as they are; never put Arabic script or Arabic words in the script unless the task requires them. Judge the model against "' + (mL || uL) + '" and flag "Wrong Language" when it answers in another language.';
+      } catch (e) { return ''; }
+    }
     function genderInstruction() {
+      try {
+        const p = appState.taskProfile;
+        const uL = p && (p.userLanguage || p.language);
+        if (p && uL && !langIsArabic(uL)) {
+          const ug0 = appState.userGender === 'f' ? 'FEMALE' : 'MALE';
+          const lg0 = appState.listenerGender === 'f' ? 'FEMALE' : 'MALE';
+          return 'STRICT GENDER AUDIT REQUIRED (' + uL + '): the speaker (user) is ' + ug0 + ' and the listener (AI model) is ' + lg0 + '. Wherever ' + uL + ' marks gender (adjectives, participles, pronouns, titles), use the forms that match these genders in every sentence, and never slip into the other gender.';
+        }
+      } catch (e) {}
+      return genderInstructionAr();
+    }
+    function genderInstructionAr() {
       const ug = appState.userGender === 'f' ? 'FEMALE' : 'MALE';
       const lg = appState.listenerGender === 'f' ? 'FEMALE' : 'MALE';
       const listenerRules = lg === 'FEMALE'
@@ -3289,6 +3323,7 @@ Classify "turnState" accurately into ONE of 3 states:
 ${genderInstruction()}
 ${audioTagsInstruction()}
 ${naturalToneInstruction()}
+${languageAdapter()}
 
 CRITICAL DUAL-TRACK LANGUAGE EXTRACTION:
 1. Extract "userLanguage" and "userDialect" from the user badge (e.g., "You: Standard Arabic (Egypt)" -> userLanguage: "Arabic", userDialect: "Egyptian Arabic").
@@ -3732,6 +3767,7 @@ Return STRICT JSON:
 - ${genderInstruction()}
 - ${audioTagsInstruction()}
 - ${naturalToneInstruction()}
+- ${languageAdapter()}
 - AUTO LANGUAGE/DIALECT RECOVERY RULE: If Model ${m} replied in a DIFFERENT language than "${modelLang}" (flag "Wrong Language") OR drifted away from its requested dialect "${modelDial}" (flag "Wrong Accent/Variant"), naturally ask Model ${m} in "nextUserScript" (written in YOUR dialect: ${userDial}) to switch back to ${modelDial} (${modelLang}) right away. If you ALREADY asked it to switch back in a prior turn and it ignored you, also flag "Failed Correction". STRICT SWITCH-BACK TURN: when the reply is in a different LANGUAGE than "${modelLang}" (flag "Wrong Language"), "nextUserScript" MUST be ONLY one short, polite spoken request in YOUR dialect (${userDial}) asking Model ${m} to speak ${modelLang} (${modelDial}) - one or two short sentences, like a human tester would say. Do NOT answer the model's content, do NOT continue the task, do NOT add new questions, details, or a summary in that turn. Keep all other gender, number and tag rules unchanged.
 - CLOSING TURN TIMING: the app passes "Closing Status" in the context. If it says CLOSING NOT ALLOWED YET, you must NOT write any goodbye, thanks-for-everything, summary-ending or wrap-up. Keep the conversation going with a NEW relevant topic or follow-up question that still tests the task objective. Only when it says CLOSING ALLOWED may you write ONE short closing turn (a single thanks and a single goodbye, in one turn). After a closing turn has been written, never write another farewell: no repeated thanks, no second goodbye.
 ================================================================
@@ -3912,6 +3948,7 @@ Return STRICT JSON:
 - ${genderInstruction()}
 - ${audioTagsInstruction()}
 - ${naturalToneInstruction()}
+- ${languageAdapter()}
 ======================================
 CRITICAL RULES:
 - Model B Turn 1 MUST test the EXACT same task objective, topic, difficulty, user dialect, and model target dialect, and stay very close to Model A's opening in intent, information given and depth: "${appState.openA}". The two models must get the same or equivalent first prompt (official guideline), so do NOT change the test or add or remove details; only phrase it naturally in your own words. Do NOT copy it word for word (no fixed script).
@@ -4471,7 +4508,7 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
 <script>(function(){function h(){var e=document.getElementById('v12-splash');if(!e)return;e.classList.add('v12-out');setTimeout(function(){try{e.remove()}catch(x){e.style.display='none'}},700)}setTimeout(h,2000);setTimeout(function(){var e=document.getElementById('v12-splash');if(e)e.style.display='none'},4000)})();</script>
 <script id="v15-aq">
 (function(){
-  var AQ={rec:null,clips:{A:{},B:{}},results:{A:null,B:null},dsp:{A:{},B:{}},marks:{A:{},B:{}},sig:'',timer:null,t0:0,stopTimer:null,assessedNote:''};
+  var AQ={rec:null,clips:{A:{},B:{}},results:{A:null,B:null},dsp:{A:{},B:{}},marks:{A:{},B:{}},sig:'',timer:null,t0:0,stopTimer:null,assessedNote:'',pre:{A:{},B:{}}};
   window.__aq=AQ;
   var AQ_REVIEW=AQ_REVIEW_INSTRUCTIONS, AQ_SCHEMA=AQ_JSON_SCHEMA;
   function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -4496,7 +4533,8 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
             var chip=recNow?'<span class="font-mono text-[10px] text-rose-300">Recording <span class="aq-clock">00:00</span></span>':(c?'<span class="font-mono text-[10px] text-emerald-300">Recorded '+c.sec+'s</span>':'<span class="font-mono text-[10px] text-slate-500">Not recorded</span>');
             var btn=recNow?'<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-aqmark="'+m+':'+t.turn+'" class="px-3 py-1.5 rounded-xl text-[11px] font-bold">Mark</button><button type="button" data-aq="'+m+':'+t.turn+'" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white text-[11px] font-bold">Stop</button></div>':'<button type="button" data-aq="'+m+':'+t.turn+'" class="px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0">'+(c?'Re-record':'Record')+'</button>';
             var marks=mk.length?'<div class="mt-2 space-y-1">'+mk.map(function(x,i){return '<div class="flex items-center gap-2"><span class="font-mono text-[10px] text-amber-300 shrink-0">@'+formatTime(x.sec)+'</span><input type="text" data-aqc="'+m+':'+t.turn+':'+i+'" value="'+esc(x.comment)+'" placeholder="optional comment" class="flex-1 rounded-lg px-2 py-1 text-[11px]"></div>'}).join('')+'</div>':'';
-            html+='<div class="rounded-xl border border-slate-800 px-3 py-2"><div class="flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-[11px] font-semibold text-slate-200">Turn '+esc(2*t.turn)+'</div>'+chip+'</div>'+btn+'</div>'+marks+'</div>';
+            var pr=(AQ.pre[m]&&AQ.pre[m][t.turn]); var hint=(pr&&pr.hints&&pr.hints.length&&c&&!recNow)?'<div class="mt-1.5 text-[10px] leading-snug text-amber-300">Hint: '+pr.hints.map(esc).join(' ')+'</div>':'';
+            html+='<div class="rounded-xl border border-slate-800 px-3 py-2"><div class="flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-[11px] font-semibold text-slate-200">Turn '+esc(2*t.turn)+'</div>'+chip+'</div>'+btn+'</div>'+hint+marks+'</div>';
           });
           html+='</div>';
         }
@@ -4532,7 +4570,7 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
         clearTimeout(AQ.stopTimer);
         var sec=Math.max(1,Math.round((Date.now()-AQ.t0)/1000));
         AQ.rec=null;
-        try{var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}); if(blob.size>2000){AQ.clips[m][turn]={blob:blob,sec:sec}; AQ.results[m]=null;} else showToast('Recording was empty. Try again.',true);}catch(e){}
+        try{var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}); if(blob.size>2000){AQ.clips[m][turn]={blob:blob,sec:sec}; AQ.results[m]=null; (AQ.pre[m]=AQ.pre[m]||{})[turn]=null; precheck(blob).then(function(r){ try{AQ.pre[m][turn]=r; render(true)}catch(e){} }).catch(function(){});} else showToast('Recording was empty. Try again.',true);}catch(e){}
         render(true);
       };
       mr.start();
@@ -4549,18 +4587,23 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
     if(!keys.length) return;
     for(var di=0;di<keys.length;di++){ try{ AQ.dsp[m][keys[di]]=await analyzeRecordedAudioDSP(AQ.clips[m][keys[di]].blob); }catch(e){} }
     if(cfg.provider==='openai') return;
-    var items=[]; for(var i=0;i<keys.length;i++){var b=await blobToBase64Audio(AQ.clips[m][keys[i]].blob); items.push({turn:keys[i],part:b})}
-    var batches=[],cur=[],size=0;
-    items.forEach(function(it){var sz=it.part.data.length; if(cur.length&&size+sz>8000000){batches.push(cur);cur=[];size=0} cur.push(it);size+=sz}); if(cur.length) batches.push(cur);
-    var out=[]; var pr=profile();
-    for(var bi=0;bi<batches.length;bi++){
-      var batch=batches[bi];
-      var prompt='These are FRESH re-recordings of Model '+m+' spoken replies from a Live S2S evaluation. The tester replayed each reply on a speaker and recorded it again, one clip per reply, each preceded by a label with its conversation turn number (the model replies are the even turns: 2, 4, 6...). Model Target Language/Dialect: '+pr.lang+' - '+pr.dial+'.\nJudge ONLY the model voice. Ignore noise or echo that comes from the replay chain (speaker, room, tester mic).\n'+AQ_REVIEW+'\nReturn STRICT JSON:\n{\n  "clips": [ { "turn": 0, "audioCheck": '+AQ_SCHEMA+' } ]\n}\nInclude one entry per clip, using the turn number from its label (the same conversation turn number).';
-      var parts=batch.map(function(it){return {mime:it.part.mime,data:it.part.data,label:'Clip: Model '+m+', turn '+(2*it.turn)+'. Report every time in seconds from the start of this clip.'+marksLabel(m,it.turn)}});
-      var res=await callLLM(prompt,{audioParts:parts,mode:'eval',expectJson:true});
-      var arr=(res&&res.data&&res.data.clips)||[];
-      arr.forEach(function(c){ if(c&&c.audioCheck){ out.push({turn:Math.max(1,Math.round(Number(c.turn)/2)),audioCheck:normalizeAudioCheck(c.audioCheck)}) } });
-    }
+    var pr=profile();
+    var results=await Promise.all(keys.map(async function(k){
+      try{
+        var part=await blobToBase64Audio(AQ.clips[m][k].blob);
+        var len=clipLen(m,k);
+        var prompt='This is ONE FRESH re-recording of a Model '+m+' spoken reply from a Live S2S evaluation (conversation turn '+(2*k)+'; the model replies are the even turns). The tester replayed the reply on a speaker and recorded it again. Model Target Language/Dialect: '+pr.lang+' - '+pr.dial+'.\nThis clip is exactly '+len+' seconds long. Every time you report is in seconds from the start of THIS clip only, so it must be between 0 and '+len+'. It has no relation to the conversation timeline. Never report a time above '+len+'.\nJudge ONLY the model voice. Ignore noise or echo that comes from the replay chain (speaker, room, tester mic).\n'+AQ_REVIEW+'\nReturn STRICT JSON:\n{\n  "clips": [ { "turn": '+(2*k)+', "audioCheck": '+AQ_SCHEMA+' } ]\n}\nReturn exactly one entry for this clip.';
+        var parts=[{mime:part.mime,data:part.data,label:'Clip: Model '+m+', turn '+(2*k)+', length '+len+' seconds. Report every time in seconds from the start of this clip (0 to '+len+').'+marksLabel(m,k)+preLabel(m,k)}];
+        var res=await callLLM(prompt,{audioParts:parts,mode:'eval',expectJson:true});
+        var arr=(res&&res.data&&res.data.clips)||[];
+        var c=arr[0]; if(!c||!c.audioCheck) return null;
+        var ac=normalizeAudioCheck(c.audioCheck);
+        try{ (ac.issueDetails||[]).forEach(function(d){ if(d.timeSec!=null){ d.timeSec=Number(d.timeSec); if(!(d.timeSec<=len+1)) d.timeSec=null; else d.timeSec=Math.min(d.timeSec,len); } }) }catch(x){}
+        return {turn:k,audioCheck:ac};
+      }catch(err){ return null }
+    }));
+    var out=results.filter(Boolean);
+    if(!out.length) throw new Error('no clip could be analyzed');
     AQ.results[m]=out;
   }
   async function analyzeAll(){
@@ -4580,7 +4623,7 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
   function fmtResult(m){
     var r=AQ.results[m]; var dk=Object.keys(AQ.dsp[m]||{});
     if((!r||!r.length)&&!dk.length) return 'NOT ASSESSED (no fresh recording analyzed)';
-    if(!r||!r.length) return 'Gemini listening failed for this model. Local signal check only (weak evidence, it may reflect the replay chain):\n   '+dk.map(function(k){return 'T'+(2*k)+dspText(m,k)}).join('\n   ');
+    if(!r||!r.length) return 'Gemini listening failed for this model. Local signal check only (weak evidence, it may reflect the replay chain):\n   '+dk.map(function(k){return 'T'+(2*k)+' (clip '+clipLen(m,k)+'s)'+dspText(m,k)}).join('\n   ');
     return r.sort(function(a,b){return a.turn-b.turn}).map(function(x){
       var ac=x.audioCheck||{}, bits=[], nat=ac.naturalness||{};
       var det=(ac.issueDetails||[]).map(function(d){return d.label+(d.timeSec!=null?' ('+formatTime(Math.floor(d.timeSec))+')':'')+' ['+d.frequency+', impact '+d.impact+']'});
@@ -4591,9 +4634,48 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
       if(nat.rhythm) bits.push('rhythm: '+nat.rhythm);
       if(nat.overacted) bits.push('overacted delivery');
       if(nat.robotic) bits.push('robotic delivery');
-      return 'T'+(2*x.turn)+': '+(det.length?'defects: '+det.join('; '):'no audio defects heard')+(bits.length?' | naturalness: '+bits.join('; '):'')+dspText(m,x.turn);
+      return 'T'+(2*x.turn)+' (clip '+clipLen(m,x.turn)+'s): '+(det.length?'defects: '+det.join('; '):'no audio defects heard')+(bits.length?' | naturalness: '+bits.join('; '):'')+dspText(m,x.turn);
     }).join('\n   ');
   }
+  async function precheck(blob){
+    var out={hints:[],stats:{}};
+    try{
+      var ab=await blob.arrayBuffer(); var Ctx=window.AudioContext||window.webkitAudioContext; var ctx=new Ctx();
+      var buf=await ctx.decodeAudioData(ab); try{ctx.close()}catch(e){}
+      var x=buf.getChannelData(0), sr=buf.sampleRate, fs=Math.max(1,Math.floor(sr*0.02)), n=Math.floor(x.length/fs);
+      if(n<5){out.hints.push('Recording is too short.'); return out}
+      var rms=new Array(n), peak=0, i, f;
+      for(f=0;f<n;f++){var sum=0; for(i=f*fs;i<(f+1)*fs;i++){var v=x[i]; sum+=v*v; var a=Math.abs(v); if(a>peak) peak=a} rms[f]=Math.sqrt(sum/fs)}
+      var sorted=rms.slice().sort(function(a,b){return a-b});
+      var noise=sorted[Math.floor(n*0.1)]||0.00005, sp=sorted[Math.floor(n*0.9)]||0.0001;
+      var thr=Math.max(0.01,noise*3), first=-1, last=-1, voiced=0;
+      for(f=0;f<n;f++){ if(rms[f]>thr){ if(first<0) first=f; last=f; voiced++ } }
+      var snr=Math.round(20*Math.log10(sp/Math.max(noise,0.00005)));
+      out.stats={peak:Number(peak.toFixed(2),),snr:snr};
+      if(voiced<5||first<0){ out.hints.push('No clear speech was heard in this recording. Check the volume and re-record.'); return out }
+      if(peak<0.05) out.hints.push('Recording is very quiet. Move the phone closer or raise the volume.');
+      var run=0, clipN=0; for(i=0;i<x.length;i++){ if(Math.abs(x[i])>=0.99){ run++; if(run===5) clipN++ } else run=0 }
+      if(clipN>=3) out.hints.push('Recording is too loud (it clips '+clipN+' times). Lower the volume or move away a little.');
+      if(snr<15) out.hints.push('Background noise is high in this recording (about '+snr+' dB). A quieter room gives a fairer result.');
+      var trail=(n-1-last)*0.02;
+      if(trail<0.5) out.hints.push('The recording ends right on speech. Leave about one second of silence after the reply, or the end can look cut off.');
+      if(trail<0.3 && rms[last]>0.5*sp) out.cutOffLikely=true;
+      // clicks: moving threshold per 20 ms frame
+      var clicks=[], lastClick=-1;
+      for(f=0;f<n;f++){
+        var md=0; for(i=f*fs+1;i<(f+1)*fs;i++){ md+=Math.abs(x[i]-x[i-1]) } md/=(fs-1||1);
+        for(i=f*fs+1;i<(f+1)*fs;i++){ var d=Math.abs(x[i]-x[i-1]); if(d>0.25 && d>10*md){ var t=i/sr; if(t-lastClick>0.5){ clicks.push(t); lastClick=t } break } }
+      }
+      if(clicks.length) out.clicks=clicks.slice(0,6);
+      if(clicks.length) out.hints.push('Possible click(s) near '+clicks.slice(0,3).map(function(t){return formatTime(Math.floor(t))}).join(', ')+' (hint only; Gemini decides).');
+    }catch(e){}
+    return out;
+  }
+  function preLabel(m,turn){
+    try{ var p=AQ.pre[m]&&AQ.pre[m][turn]; if(!p) return ''; var t=[]; if(p.cutOffLikely) t.push('the recording may end while speech is still loud'); if(p.clicks&&p.clicks.length) t.push('a local check saw spikes near '+p.clicks.slice(0,3).map(function(x){return formatTime(Math.floor(x))}).join(', ')); (p.hints||[]).forEach(function(h){ if(/loud|quiet|noise/i.test(h)) t.push(h.replace(/\.$/,'')) });
+      return t.length?' Local hints (they may come from the replay chain, check by listening, not defects by themselves): '+t.join('; ')+'.':'' }catch(e){return ''}
+  }
+  function clipLen(m,turn){try{var d=AQ.dsp[m]&&AQ.dsp[m][turn]; var c=AQ.clips[m][turn]; var x=(d&&d.durationSec>0)?d.durationSec:(c&&c.sec)||1; return Math.max(1,Math.round(x))}catch(e){return 1}}
   function marksFor(m,turn){return (AQ.marks[m][turn]||[]).map(function(x){return '@'+formatTime(x.sec)+(x.comment?' "'+String(x.comment).replace(/"/g,"'")+'"':'')}).join(', ')}
   function marksLabel(m,turn){var t=marksFor(m,turn); return t?' Tester marks (same clip timeline, optional hints to check): '+t+'.':''}
   function allMarksText(){var o=[]; ['A','B'].forEach(function(m){Object.keys(AQ.marks[m]).forEach(function(k){var t=marksFor(m,k); if(t) o.push('Model '+m+' T'+(2*k)+': '+t)})}); return o.join('; ')}
@@ -4621,7 +4703,7 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
   };
   // wrap: new task clears clips
   var _reset=resetCurrentTask;
-  resetCurrentTask=async function(){ try{ stopRec(); AQ.clips={A:{},B:{}}; AQ.dsp={A:{},B:{}}; AQ.marks={A:{},B:{}}; AQ.results={A:null,B:null}; AQ.sig=''; var n=document.getElementById('aq-notes'); if(n) n.value=''; safeRemoveLS('v15_aq_notes'); status(''); }catch(e){} var r=await _reset.apply(this,arguments); render(true); return r; };
+  resetCurrentTask=async function(){ try{ stopRec(); AQ.clips={A:{},B:{}}; AQ.dsp={A:{},B:{}}; AQ.marks={A:{},B:{}}; AQ.pre={A:{},B:{}}; AQ.results={A:null,B:null}; AQ.sig=''; var n=document.getElementById('aq-notes'); if(n) n.value=''; safeRemoveLS('v15_aq_notes'); status(''); }catch(e){} var r=await _reset.apply(this,arguments); render(true); return r; };
   // notes persistence + light refresh
   try{ var nt=document.getElementById('aq-notes'); if(nt){ nt.value=safeGetLS('v15_aq_notes')||''; nt.addEventListener('input',function(){safeSetLS('v15_aq_notes',nt.value)}) } }catch(e){}
   AQ.render=render; render(true); setInterval(function(){render(false)},1500);
