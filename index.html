@@ -246,19 +246,23 @@ html body button[class*="py-1"]:not([class*="py-10"]):not(.rate-btn):not(.lg-seg
 html body select{text-overflow:ellipsis;padding-left:12px!important;padding-right:30px!important}
 }
 </style>
-<style id="v11-lock-css">
+<style id="v12-sel-css">
 html body [data-rating-group][data-locked="1"] .rate-btn{pointer-events:none!important;cursor:default!important}
-html body [data-rating-group][data-locked="1"] .rate-btn[data-sel="0"]{opacity:.38!important;filter:saturate(.5)}
-html body [data-rating-group][data-locked="1"] .rate-btn[data-sel="1"]{opacity:1!important;font-weight:800!important;color:var(--g)!important;background:rgba(8,14,28,.82)!important;border:1.5px solid var(--g)!important;box-shadow:0 0 6px var(--g),0 0 16px var(--g),inset 0 0 10px color-mix(in srgb,var(--g) 30%,transparent)!important;text-shadow:0 0 8px var(--g)}
-html body .rate-btn[data-val="Response A"]{--g:#22d3ee}
-html body .rate-btn[data-val="Response B"]{--g:#c084fc}
-html body .rate-btn[data-val="Tie"]{--g:#fde047}
-html body .rate-btn[data-val="Both Good"]{--g:#4ade80}
-html body .rate-btn[data-val="Both Bad"]{--g:#f472b6}
-html body .rate-btn[data-val="Skip"]{--g:#94a3b8}
-html body .rate-btn[data-val="Pass"]{--g:#a3e635}
-html body .rate-btn[data-val="Partial"]{--g:#fb923c}
-html body .rate-btn[data-val="Fail"]{--g:#ef4444}
+html body .rate-btn[data-val="Response A"]{--g:34,211,238}
+html body .rate-btn[data-val="Response B"]{--g:192,132,252}
+html body .rate-btn[data-val="Tie"]{--g:250,204,21}
+html body .rate-btn[data-val="Both Good"]{--g:74,222,128}
+html body .rate-btn[data-val="Both Bad"]{--g:244,114,182}
+html body .rate-btn[data-val="Skip"]{--g:148,163,184}
+html body .rate-btn[data-val="Pass"]{--g:132,204,22}
+html body .rate-btn[data-val="Partial"]{--g:251,146,60}
+html body .rate-btn[data-val="Fail"]{--g:239,68,68}
+html body [data-rating-group]{padding:3px!important;gap:3px!important;border-radius:20px!important;background-color:rgba(255,255,255,.06)!important;border:1px solid var(--lg-edge)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 2px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.08)!important}
+html body [data-rating-group] .rate-btn{border-radius:999px!important;background:transparent!important;background-image:none!important;border:1px solid transparent!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transform:none!important;color:#a9bbd6!important;font-weight:600!important;transition:background-color .25s,border-color .25s,box-shadow .25s,color .25s!important}
+html body [data-rating-group] .rate-btn[data-sel="0"]{opacity:.62}
+html body [data-rating-group] .rate-btn[data-sel="1"]{position:relative;opacity:1;color:#fff!important;font-weight:700!important;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(125,211,252,.18) 55%,rgba(255,255,255,.12))!important;border:1px solid rgba(255,255,255,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 4px 14px -6px rgba(var(--g),.6)!important}
+html body [data-rating-group] .rate-btn[data-sel="1"]::before{content:"\2713";display:inline-block;margin-inline-end:5px;font-weight:800;color:rgb(var(--g));text-shadow:0 0 6px rgba(var(--g),.6)}
+html body [data-rating-group] .rate-btn:active:not(:disabled){transform:scale(.96)!important}
 </style><style id="v12-splash-css">
 #v12-splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 30% 20%,#12304a 0%,#070d1c 55%,#03060f 100%);opacity:1;transition:opacity .6s ease;pointer-events:auto}
 #v12-splash.v12-out{opacity:0;pointer-events:none}
