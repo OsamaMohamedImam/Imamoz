@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050B1A" />
-  <title>S2S ya SimSim</title>
+  <title>S2S</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -274,9 +274,64 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:scale(.9
 @keyframes v12pop{from{opacity:0;transform:scale(.88) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes v12fade{to{opacity:1}}
 @keyframes v12bar{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
-</style></head>
+</style><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style id="v13-industrial">
+:root{--bg:#0f1318;--pn:#171e26;--ln:#2b3745;--tx:#e9eef4;--mu:#9aa7b6;--gr:#22e08a;--am:#ffb000;--cy:#35e0ff;--rd:#ff3b3b;--lg-edge:#2b3745;--lg-fill:#171e26}
+html body{background:var(--bg) linear-gradient(rgba(53,224,255,.045) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(53,224,255,.045) 1px,transparent 1px) 0 0/48px 48px!important;font-family:"IBM Plex Sans",system-ui,Arial,sans-serif!important;color:var(--tx)}
+html body h1,html body h2,html body h3,html body button,html body summary,html body .font-bold,html body .font-semibold{font-family:"Chakra Petch","IBM Plex Sans",system-ui,Arial,sans-serif}
+/* flowing side rails */
+body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:3px;z-index:5;pointer-events:none;background:linear-gradient(transparent,var(--am),transparent) 0 -140px/100% 140px no-repeat,#2b3745;box-shadow:0 0 10px rgba(255,176,0,.45);animation:v13rail 2.6s linear infinite}
+body::before{left:4px}body::after{right:4px}
+@keyframes v13rail{to{background-position:0 100vh,0 0}}
+/* panels */
+html body .stage-card,html body #live-status-hud{background:var(--pn)!important;border:1px solid var(--ln)!important;border-radius:6px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html body #live-status-hud{border-radius:0!important}
+html body [class*="bg-studio-9"],html body [class*="bg-studio-8"]{background-color:#10161d!important;border-color:var(--ln)!important}
+html body [class*="rounded-2xl"],html body [class*="rounded-xl"],html body [class*="rounded-lg"]{border-radius:6px!important;border-color:var(--ln)}
+html body #fixed-top-chrome header{background:rgba(15,19,24,.92)!important;border-bottom:1px solid var(--ln)!important}
+html body .stage-card>*:first-child{border-bottom:1px solid var(--ln)}
+/* inputs */
+html body textarea,html body input:not([type=checkbox]):not([type=radio]),html body select{border-radius:4px!important;background:#0b0f13!important;border:1px solid var(--ln)!important;box-shadow:none!important;color:var(--tx)}
+html body textarea:focus,html body input:focus,html body select:focus{border-color:var(--am)!important;outline:none}
+/* buttons: flat panel keys, hard bottom edge on primary like the reference */
+html body button{background:#1d2631!important;background-image:none!important;border:1px solid var(--ln)!important;border-radius:4px!important;color:var(--tx);box-shadow:none!important;text-shadow:none!important;letter-spacing:.2px}
+html body button:hover:not(:disabled){background:#243040!important;border-color:#3b4b5e!important}
+html body button.bg-teal-500,html body button.bg-indigo-500,html body #btn-auto-eval{background:var(--gr)!important;color:#07140d!important;border:0!important;font-weight:700;box-shadow:0 4px 0 #0f8a52!important}
+html body button.bg-teal-500:active:not(:disabled),html body #btn-auto-eval:active:not(:disabled){transform:translateY(3px)!important;box-shadow:0 1px 0 #0f8a52!important}
+html body #btn-auto-eval svg{color:#07140d}
+html body button[class*="bg-rose-500"]{background:var(--rd)!important;color:#fff!important}
+html body button[class*="bg-amber-400"]{background:var(--am)!important;color:#1a1200!important;box-shadow:0 4px 0 #9a6a00!important;border:0!important}
+html body button.bg-slate-200{background:#e9eef4!important;color:#0b1220!important}
+/* mode switcher + segmented tracks: square HMI selector */
+html body .lg-seg{border-radius:4px!important;background:#0b0f13!important;border:1px solid var(--ln)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lg-seg::before{border-radius:3px!important;background:var(--am)!important;border:0!important;box-shadow:0 0 12px rgba(255,176,0,.5)!important}
+html body .lg-seg>button[class]{border-radius:3px!important;background:transparent!important;border:0!important;color:var(--mu)!important}
+html body .lg-seg>button.lg-on[class]{color:#1a1200!important;text-shadow:none}
+/* ratings: dark track + LED-lit choice with check */
+html body [data-rating-group]{padding:3px!important;gap:3px!important;border-radius:4px!important;background:#0b0f13!important;border:1px solid var(--ln)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body [data-rating-group] .rate-btn{border-radius:3px!important;background:transparent!important;border:1px solid transparent!important;color:var(--mu)!important;font-weight:500!important}
+html body [data-rating-group] .rate-btn[data-sel="0"]{opacity:.7}
+html body [data-rating-group] .rate-btn[data-sel="1"]{opacity:1;color:#fff!important;font-weight:700!important;background:rgba(var(--g),.14)!important;border:1px solid rgb(var(--g))!important;box-shadow:0 0 12px rgba(var(--g),.35),inset 0 0 0 1px rgba(var(--g),.15)!important}
+html body [data-rating-group] .rate-btn[data-sel="1"]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:7px;background:rgb(var(--g));box-shadow:0 0 8px rgb(var(--g));vertical-align:0}
+html body [data-rating-group] .rate-btn[data-sel="1"]::after{content:"\2713";margin-inline-start:5px;font-weight:800;color:rgb(var(--g))}
+html body [data-rating-group] .rate-btn:active:not(:disabled){transform:none!important}
+/* header name */
+#v13-name{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;letter-spacing:.5px;color:var(--tx);display:inline-flex;align-items:center;gap:6px}
+#v13-name i{display:inline-block;width:8px;height:15px;background:var(--gr);box-shadow:0 0 8px var(--gr);animation:v13bk 1s steps(1) infinite}
+@keyframes v13bk{50%{opacity:0}}
+/* splash */
+#v12-splash{background-color:#0f1318!important;background-image:linear-gradient(rgba(53,224,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(53,224,255,.07) 1px,transparent 1px)!important;background-size:48px 48px!important;gap:6px!important;font-family:"Chakra Petch",sans-serif}
+#v12-splash .k{color:var(--cy);font-size:12px;letter-spacing:3px;opacity:0;animation:v12fade .5s .1s forwards}
+#v12-splash .t{font-size:84px!important;line-height:1;font-weight:700;color:var(--tx);text-shadow:0 0 24px rgba(34,224,138,.45)!important;letter-spacing:2px;animation:v12pop .8s cubic-bezier(.2,.9,.3,1) both}
+#v12-splash .by{color:var(--am)!important;font-size:14px!important;letter-spacing:1.5px}
+#v12-splash .bar{width:180px!important;height:4px!important;border-radius:0!important;margin-top:18px!important;background:#2b3745!important}
+#v12-splash .bar i{background:repeating-linear-gradient(135deg,var(--am) 0 8px,#1a1200 8px 16px)!important;border-radius:0!important;width:100%!important;transform-origin:left;animation:v13load 1.8s ease-out forwards!important}
+@keyframes v13load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#v12-splash .card{all:unset}
+@media (prefers-reduced-motion:reduce){body::before,body::after,#v13-name i{animation:none}}
+[data-rating-group="cd"] .rate-btn{font-size:10px!important;padding-inline:2px!important;white-space:nowrap}</style></head>
 <body class="min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-teal-500/30 selection:text-teal-100">
-<div id="v12-splash" aria-hidden="true"><div class="card"><div class="t" dir="auto">S2S ya SimSim</div><div class="by">Made by Osama Imam</div><div class="bar"><i></i></div></div></div>
+<div id="v12-splash" aria-hidden="true"><div class="k">POWER ON · S2S EVAL</div><div class="t">S2S</div><div class="by">Made by Osama Imam</div><div class="bar"><i></i></div></div>
 
 
   <!-- Toast Notification -->
@@ -293,7 +348,7 @@ html body [data-rating-group] .rate-btn:active:not(:disabled){transform:scale(.9
         <div class="hidden sm:flex w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/35 items-center justify-center text-teal-400 shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0z"/><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0z"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M9 21h6"/></svg>
         </div>
-        <span dir="auto" class="font-bold text-[13px] sm:text-sm tracking-tight text-slate-100 whitespace-nowrap">S2S ya SimSim</span>
+        <span id="v13-name">S2S<i></i></span>
       </div>
 
       <!-- 2-View Switcher -->
