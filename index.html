@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050B1A" />
-  <title>Live S2S Arena Studio</title>
+  <title>S2S ya SimSim</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -259,8 +259,21 @@ html body .rate-btn[data-val="Skip"]{--g:#94a3b8}
 html body .rate-btn[data-val="Pass"]{--g:#a3e635}
 html body .rate-btn[data-val="Partial"]{--g:#fb923c}
 html body .rate-btn[data-val="Fail"]{--g:#ef4444}
+</style><style id="v12-splash-css">
+#v12-splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 30% 20%,#12304a 0%,#070d1c 55%,#03060f 100%);opacity:1;transition:opacity .6s ease;pointer-events:auto}
+#v12-splash.v12-out{opacity:0;pointer-events:none}
+#v12-splash .card{padding:34px 40px;border-radius:28px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 40px rgba(34,211,238,.22),inset 0 1px 0 rgba(255,255,255,.35);animation:v12pop .9s cubic-bezier(.2,.9,.3,1) both}
+#v12-splash .t{font-size:34px;font-weight:800;color:#e6fbff;text-shadow:0 0 18px rgba(34,211,238,.7);letter-spacing:.5px}
+#v12-splash .by{margin-top:10px;font-size:13px;color:#9fb6c8;opacity:0;animation:v12fade .8s .6s ease forwards}
+#v12-splash .bar{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:16px auto 0}
+#v12-splash .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#22d3ee,#c084fc);border-radius:3px;animation:v12bar 1.1s ease-in-out infinite}
+@keyframes v12pop{from{opacity:0;transform:scale(.88) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes v12fade{to{opacity:1}}
+@keyframes v12bar{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
 </style></head>
 <body class="min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-teal-500/30 selection:text-teal-100">
+<div id="v12-splash" aria-hidden="true"><div class="card"><div class="t" dir="auto">S2S ya SimSim</div><div class="by">Made by Osama Imam</div><div class="bar"><i></i></div></div></div>
+
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 bg-studio-900 border border-studio-700 text-slate-100 px-4 py-2.5 rounded-2xl shadow-2xl shadow-black/60 text-xs font-semibold max-w-[92vw]">
@@ -273,10 +286,10 @@ html body .rate-btn[data-val="Fail"]{--g:#ef4444}
     <!-- TOP HEADER -->
     <header class="bg-studio-950/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/35 flex items-center justify-center text-teal-400 shrink-0">
+        <div class="hidden sm:flex w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-500/35 items-center justify-center text-teal-400 shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0z"/><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0z"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M9 21h6"/></svg>
         </div>
-        <span class="font-bold text-sm tracking-tight text-slate-100 hidden sm:inline">Live S2S Arena Studio</span>
+        <span dir="auto" class="font-bold text-[13px] sm:text-sm tracking-tight text-slate-100 whitespace-nowrap">S2S ya SimSim</span>
       </div>
 
       <!-- 2-View Switcher -->
@@ -290,8 +303,8 @@ html body .rate-btn[data-val="Fail"]{--g:#ef4444}
       </nav>
 
       <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
-        <span id="header-model-badge" class="hidden md:inline px-2.5 py-1 rounded-lg bg-studio-900 border border-slate-800 text-slate-300">gemini-3.8-flash</span>
-        <span id="header-11-badge" class="px-2.5 py-1 rounded-lg bg-studio-900 border border-teal-500/30 text-teal-300">eleven_v4_turbo</span>
+        <span id="header-model-badge" style="display:none" class="hidden md:inline px-2.5 py-1 rounded-lg bg-studio-900 border border-slate-800 text-slate-300">gemini-3.8-flash</span>
+        <span id="header-11-badge" style="display:none" class="px-2.5 py-1 rounded-lg bg-studio-900 border border-teal-500/30 text-teal-300">eleven_v4_turbo</span>
       </div>
     </header>
 
@@ -565,7 +578,7 @@ html body .rate-btn[data-val="Fail"]{--g:#ef4444}
               <div class="flex items-center justify-between gap-3 pt-1">
                 <button type="button" onclick="speakCurrentScript()" id="btn-speak" class="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold flex items-center gap-2 transition">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" aria-hidden="true"><path class="ic-f" style="fill-opacity:1" d="M9 6.3a1 1 0 011.5-.85l7.4 4.7a1 1 0 010 1.7l-7.4 4.7A1 1 0 019 15.7z" transform="translate(-.5 1.2)"/></svg>
-                  <span id="btn-speak-label">نطق بصوتي (eleven_v4_turbo)</span>
+                  <span id="btn-speak-label">نطق بصوتي</span>
                 </button>
 
                 <div id="waveform-bars" class="flex-1 h-5 flex items-end justify-center gap-1 px-2">
@@ -942,24 +955,25 @@ html body .rate-btn[data-val="Fail"]{--g:#ef4444}
     const PROMPT_VERSION = 'v13_dual_dialect_gender_guard';
 
     // ===== v8: Official Audio Quality / Naturalness review (additive, never blocks) =====
-    const AQ_OFFICIAL_DEFECTS = ['Ticks / Clicks','Plosive Pops','Harsh Sibilance','Distorted Speech','Warbling / Aliasing','Cut-Off Speech','Metallic Breathing','Background Noise','Synthetic Noise','Reverb / Echo','Persona Shift','Second Speaker','Audio Overlap','Inconsistent Voice','Unnatural Pauses'];
+    const AQ_OFFICIAL_DEFECTS = ['Ticks / Clicks','Plosive Pops / Breath Blows','Harsh Sibilance','Distorted Speech','Warbling / Aliasing / Smearing','Cut-Off Speech','Metallic Breathing','Background Noise','Synthetic Background Noise','Reverb / Echo','Reverberance Changes','Persona Shift','Second Speaker','Audio Overlap','Inconsistent Voice','Unnatural Pauses'];
     const AQ_REVIEW_INSTRUCTIONS = `AUDIO REVIEW (listen to the audio itself, not only the words):
 A) AUDIO QUALITY - judge ONLY the MODEL's synthesized output voice, independent of content/accuracy. Do NOT report noise that comes from the user's mic, the room, the speakers, or the recording device (hiss, hum, room echo, mic clipping) unless it is clearly part of the model's own voice. Report ONLY defects you actually hear, using EXACTLY these official names:
 - "Ticks / Clicks": short sharp clicks/pops/ticks in the speech.
-- "Plosive Pops": exaggerated bursts of air on p/b/t sounds.
+- "Plosive Pops / Breath Blows": exaggerated bursts of air on p/b/t sounds.
 - "Harsh Sibilance": piercing, hissy or spiky s/sh sounds.
 - "Distorted Speech": crackling, buzzing, clipped or garbled voice.
-- "Warbling / Aliasing": wobbling, underwater, bubbling or digital-artifact sound in the voice.
+- "Warbling / Aliasing / Smearing": wobbling, underwater, bubbling or digital-artifact sound in the voice.
 - "Cut-Off Speech": speech stops abruptly mid-word or mid-sentence.
 - "Metallic Breathing": breath sounds that are robotic, metallic or synthetic.
 - "Background Noise": noise/music/ambience that is part of the model's output.
-- "Synthetic Noise": artificial hiss, static, whine or generated artifacts not from a room.
+- "Synthetic Background Noise": artificial hiss, static, whine or generated artifacts not from a room.
 - "Reverb / Echo": the model's voice sounds echoey or in a big empty room.
+- "Reverberance Changes": the amount of echo/room sound changes between or within replies.
 - "Persona Shift": the voice identity/character/age/gender suddenly changes.
-- "Second Speaker": a different second voice appears in the model's output.
-- "Audio Overlap": the model talks over itself or two audio streams overlap.
-- "Inconsistent Voice": pitch, timbre, volume or speed jumps unnaturally within the reply.
-- "Unnatural Pauses": odd long gaps or choppy stalls in the middle of speech.
+- "Second Speaker" (EXTRA, not in the official list of 12, but a second voice audible is an automatic Major): a different second voice appears in the model's output.
+- "Audio Overlap" (EXTRA, not in the official list of 12; report only when clearly heard, treat as a minor note): the model talks over itself or two audio streams overlap.
+- "Inconsistent Voice" (EXTRA, not in the official list of 12; report only when clearly heard, treat as a minor note): pitch, timbre, volume or speed jumps unnaturally within the reply.
+- "Unnatural Pauses" (EXTRA, not in the official list of 12; report only when clearly heard, treat as a minor note): odd long gaps or choppy stalls in the middle of speech.
 SEVERITY MAPPING (official): "low" = barely noticeable (None/Minor, does not change the pick); "medium" = Moderate; "high" = Major. Automatic Major: unintelligible speech, background noise as loud as the voice, or a second speaker audible.
 For each defect give "timeSec" (seconds from the start of THIS audio clip where it is heard), "frequency" ("once" | "repeated" | "persistent") and "impact" ("low" = barely noticeable | "medium" = noticeable but speech is clear | "high" = hurts understanding or listening comfort). If the audio is clean, return an empty list. Never invent defects to fill the list.
 B) NATURALNESS / ENGAGEMENT / AESTHETICS - from the sound: pace and rhythm, warmth and engagement, robotic or flat delivery, over-acting (exaggerated tone/speed/emotion), and whether the accent/dialect matches the Model Target Language/Dialect (note any non-native accent or wrong regional variant). Keep each note short.`;
@@ -975,7 +989,8 @@ B) NATURALNESS / ENGAGEMENT / AESTHETICS - from the sound: pace and rhythm, warm
         const names = AQ_OFFICIAL_DEFECTS;
         const canon = (s) => {
           const k = String(s || '').toLowerCase().replace(/[^a-z]/g, '');
-          return names.find(n => n.toLowerCase().replace(/[^a-z]/g, '') === k) || null;
+          const legacy = { plosivepops: 'Plosive Pops / Breath Blows', warblingaliasing: 'Warbling / Aliasing / Smearing', syntheticnoise: 'Synthetic Background Noise' };
+          return names.find(n => n.toLowerCase().replace(/[^a-z]/g, '') === k) || (legacy[k] ? names.find(n => n === legacy[k]) : null) || null;
         };
         const details = [];
         (Array.isArray(ac.perceptualIssues) ? ac.perceptualIssues : []).forEach(it => {
@@ -1708,7 +1723,7 @@ Classify "turnState" accurately into ONE of 3 states:
       document.getElementById('cfg-master-prompt').value = s.masterPrompt || DEFAULT_MASTER_PROMPT;
       document.getElementById('header-model-badge').textContent = s.model;
       document.getElementById('header-11-badge').textContent = s.elevenModel;
-      document.getElementById('btn-speak-label').textContent = `نطق بصوتي (${s.elevenModel})`;
+      document.getElementById('btn-speak-label').textContent = 'نطق بصوتي';
     }
 
     function toggleAudioTagsOption(enabled) {
@@ -1747,7 +1762,7 @@ Classify "turnState" accurately into ONE of 3 states:
       document.getElementById('workspace-audio-tags-toggle').checked = s.enableAudioTags;
       document.getElementById('header-model-badge').textContent = s.model;
       document.getElementById('header-11-badge').textContent = s.elevenModel;
-      document.getElementById('btn-speak-label').textContent = `نطق بصوتي (${s.elevenModel})`;
+      document.getElementById('btn-speak-label').textContent = 'نطق بصوتي';
       switchView('workspace');
       showToast('تم حفظ الإعدادات بنجاح');
     }
@@ -1830,6 +1845,7 @@ Classify "turnState" accurately into ONE of 3 states:
 - NEUTRAL / STANDARD TASKS: STRICTLY FORBIDDEN to use cliché or over-familiar nicknames ("يا فندم", "يا أبو الصحاب", "يا أبو حميد", "يا فنان", "يا باشمهندس", "يا هندسة", "يا كبير", "يا معلم", "يا برنس", "يا غالي", "يا سيدي", "يا صاحبي"). Start directly and naturally like speaking to someone you don't know personally ("عايز أعرف...", "لو سمحت كنت محتاج أسأل عن...", "ممكن تساعدني في...", "ممكن سؤال؟").
 - EMOTIONAL / CLOSE ROLEPLAY TASKS ONLY: Match warmth naturally when the task explicitly specifies a friend/partner/family/emotional scenario.
 - TASK-CARD LANGUAGES: Write the script in the language(s) the task card requires (userLanguage/userDialect, plus any language the task says the user must speak or mix). In English or French sentences write numbers as words in that language too ("twenty twenty-six", "cent cinquante euros"), keep French accents, and keep a borrowed word in its own language's spelling (an English word inside Arabic or French stays in Latin letters, never in Arabic letters).
+- BILINGUAL SCENARIOS (Code Switching / Language Learning / any scenario that asks for two languages): follow the language ORDER written in the scenario exactly. If it says start in the target language and mix the other language in gradually, Turn 1 must be fully in the target language, then add other-language words or phrases one at a time in later turns when the scenario's trigger happens. Never start in the second language, never stay in one language the whole time, never switch in the wrong order, never force or fully drop the mixing unless the scenario says so. Keep it natural like a real bilingual speaker, react genuinely to the model, and apply the same pattern in both models.
 - NUMBERS & CODE-SWITCHING: Spell out ALL numbers, prices, years, times, and percentages as natural spoken words in the exact user language/dialect (e.g., "مية وخمسين جنيه" not "150 جنيه", "الساعة تلاتة ونص" not "3:30"). Keep clear English tech terms/brands (API, PDF, iPhone, ChatGPT, budget, update) in Latin script with spaces before and after.
 - SURGICAL ARABIC TASHKEEL: Keep 95%+ of Arabic words clean without diacritics, adding a single vowel or Shadda (ّ) ONLY on ambiguous homographs like طَبَق vs طَبَّق, كَتَب vs كُتُب, عَلَم vs عِلْم, شَعْر vs شِعْر, حَبّ vs حُبّ, plus required feminine Kasra on "-ِك" words.`;
     }
@@ -3765,7 +3781,7 @@ Return STRICT JSON:
 - ${naturalToneInstruction()}
 ======================================
 CRITICAL RULES:
-- Model B Turn 1 MUST test the EXACT same task objective, topic, difficulty, user dialect, and model target dialect, but use a GENUINELY DIFFERENT opening structure and wording from Model A's opening: "${appState.openA}". Do NOT just swap synonyms.
+- Model B Turn 1 MUST test the EXACT same task objective, topic, difficulty, user dialect, and model target dialect, and stay very close to Model A's opening in intent, information given and depth: "${appState.openA}". The two models must get the same or equivalent first prompt (official guideline), so do NOT change the test or add or remove details; only phrase it naturally in your own words. Do NOT copy it word for word (no fixed script).
 - If executionMode is "false_alarm_barge_in" or "verbal_barge_in", include an appropriate "autonomousAction". If executionMode is "endpointing_pause", you may embed [PAUSE 3.5s] mid-sentence.
 - Output clean, gender-audited, ElevenLabs-ready spoken text strictly in the USER SPEAKING TRACK dialect.
 
@@ -4319,5 +4335,5 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
 })();
 </script>
 
-</body>
+<script>(function(){function h(){var e=document.getElementById('v12-splash');if(!e)return;e.classList.add('v12-out');setTimeout(function(){try{e.remove()}catch(x){e.style.display='none'}},700)}setTimeout(h,2000);setTimeout(function(){var e=document.getElementById('v12-splash');if(e)e.style.display='none'},4000)})();</script></body>
 </html>
