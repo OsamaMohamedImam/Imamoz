@@ -367,7 +367,7 @@ html body input[type=checkbox]{accent-color:var(--or)}
 #v12-splash .bar i{background:var(--or)!important;width:100%!important;transform-origin:left;animation:v14load 1.8s ease-out forwards!important}
 @keyframes v14load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
-<style id="v15-9-dark">
+<style id="v16-dark">
 html[data-theme="dark"]{--ink:#f1f2f4;--mut:#9c9ca2;--line:rgba(255,255,255,.10);--or2:#ff8a4c;--card:#191919;--lg-edge:rgba(255,255,255,.10);--lg-fill:#191919;color-scheme:dark}
 html[data-theme="dark"] body{background-color:#121212!important;background-image:none!important;color:var(--ink)}
 html[data-theme="dark"] body *{scrollbar-color:#4a4a4e transparent}
@@ -455,6 +455,15 @@ html body #fixed-top-chrome::before{content:"";position:absolute;left:0;right:0;
 html[data-theme="dark"] body #fixed-top-chrome::before{background:#121212}
 html body #fixed-top-chrome{padding-bottom:2px;pointer-events:auto}
 html body #fixed-top-chrome #top-model-gender-wrap:not(.needs-attention){border-color:transparent!important;background:transparent!important}
+</style>
+<style id="v16-0">
+html body #pinned-gender-bar{padding:6px 12px!important}
+html body #pinned-gender-bar>div{display:flex!important;flex-wrap:wrap!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:6px 4px!important;font-size:11px}
+html body #pinned-gender-bar>div>div{display:flex!important;flex:1 1 140px;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;padding:0!important;margin:0!important;min-width:0;border-width:0!important}
+html body #pinned-gender-bar span{font-size:11px!important;font-weight:600!important;line-height:1;white-space:nowrap;letter-spacing:0}
+html body #pinned-gender-bar button{font-size:10.5px!important;font-weight:700!important;line-height:1!important;padding:6px 12px!important;border-radius:999px!important;white-space:nowrap}
+html body #pinned-gender-bar div[class*="rounded-lg"]{border-radius:999px!important;padding:2px!important}
+@media (prefers-reduced-motion:reduce){.s16-slide{animation:none!important}}
 </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-teal-500/30 selection:text-teal-100">
@@ -4829,5 +4838,19 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
   apply();
 })();
 </script>
+<script id="v16-slide">(function(){try{
+var order=['capture','console','rating'];
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+function slide(prev,next){try{
+if(!next||prev===next||(rm&&rm.matches))return;
+var a=order.indexOf(prev),b=order.indexOf(next);if(a<0||b<0)return;
+var el=document.getElementById('stage-'+next);if(!el||!el.animate)return;
+var dx=b>a?28:-28;
+el.animate([{transform:'translate3d('+dx+'px,0,0)',opacity:0},{transform:'translate3d(0,0,0)',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
+}catch(e){}}
+var oa=window.activateStage,ot=window.toggleStage;
+if(typeof oa==='function')window.activateStage=function(t,sm){var p=appState.activeStage;var r=oa.apply(this,arguments);slide(p,t);return r};
+if(typeof ot==='function')window.toggleStage=function(st){var c=document.getElementById('stage-'+st);var was=c&&c.getAttribute('data-expanded')==='true';var p=appState.activeStage;var r=ot.apply(this,arguments);if(!was)slide(p,st);return r};
+}catch(e){}})();</script>
 </body>
 </html>
