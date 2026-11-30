@@ -437,9 +437,9 @@ html[data-theme="dark"] body .stage-card{border-radius:20px!important}
 html[data-theme="dark"] body #listening-panel button:disabled,html[data-theme="dark"] body button:disabled{background:#2b2b2d!important;color:#8a8a90!important;border-color:transparent!important}
 html[data-theme="dark"] body #fixed-top-chrome header{background:rgba(18,18,18,.82)!important}
 html[data-theme="dark"]::before{content:"";position:fixed;left:0;top:0;right:0;height:100vh;z-index:-1;pointer-events:none;background-image:radial-gradient(560px 620px at 0% 0%,rgba(140,112,116,.55),transparent 78%),radial-gradient(560px 620px at 100% 0%,rgba(58,120,140,.55),transparent 78%);background-repeat:no-repeat;transform:translateZ(0);backface-visibility:hidden}
-#theme-seg{display:flex;gap:6px;flex-wrap:wrap}
-#theme-seg button{min-height:34px;padding:4px 14px!important;font-size:12px}
-html body #theme-seg button[aria-pressed="true"]{border:1.5px solid var(--or)!important;font-weight:700}
+#theme-seg,#anim-seg{display:flex;gap:6px;flex-wrap:wrap}
+#theme-seg button,#anim-seg button{min-height:34px;padding:4px 14px!important;font-size:12px}
+html body #theme-seg button[aria-pressed="true"],html body #anim-seg button[aria-pressed="true"]{border:1.5px solid var(--or)!important;font-weight:700}
 </style>
 <script>(function(){try{var m=localStorage.getItem("v15_7_theme")||"auto";var d=m==="dark"||(m==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script><style id="v15-9-cards">
 html body svg{stroke-linecap:round;stroke-linejoin:round}
@@ -464,6 +464,30 @@ html body #pinned-gender-bar span{font-size:11px!important;font-weight:600!impor
 html body #pinned-gender-bar button{font-size:10.5px!important;font-weight:700!important;line-height:1!important;padding:6px 12px!important;border-radius:999px!important;white-space:nowrap}
 html body #pinned-gender-bar div[class*="rounded-lg"]{border-radius:999px!important;padding:2px!important}
 @media (prefers-reduced-motion:reduce){.s16-slide{animation:none!important}}
+</style>
+<style id="v16-1">
+@keyframes s161drift{0%{transform:translate3d(-14px,-8px,0)}100%{transform:translate3d(14px,10px,0)}}
+@keyframes s161pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes s161in{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+html[data-anim="on"]::before{animation:s161drift 50s ease-in-out infinite alternate;will-change:transform}
+html[data-anim="on"] #hud-dot{animation:s161pulse 2.6s ease-in-out infinite}
+html[data-anim="on"] .stage-card{animation:s161in .22s ease-out backwards}
+html[data-anim="on"][data-anim-pause="1"]::before,html[data-anim="on"][data-anim-pause="1"] #hud-dot{animation-play-state:paused}
+html[data-anim="on"][data-anim-pause="1"]::before{will-change:auto}
+html[data-anim="off"] *,html[data-anim="off"]::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){html[data-anim] *,html[data-anim]::before{animation:none!important}}
+</style>
+<style id="v16-2">
+html.s162 #stage-pager{width:100%;overflow:hidden;overflow:clip;position:relative}
+html.s162 #stage-track{display:flex;align-items:flex-start;width:100%;will-change:transform}
+html.s162 #stage-track>.stage-card{flex:0 0 100%;min-width:0;width:100%;box-sizing:border-box}
+html.s162 #stage-track>.stage-card.s162-off{visibility:hidden;height:0!important;overflow:hidden;border-width:0!important;margin:0!important;padding:0!important}
+html.s162 .stage-card.scroll-reveal{opacity:1!important;transform:none!important}
+html.s162 .stage-card .stage-body-wrap{grid-template-rows:1fr!important;opacity:1!important}
+html.s162 .stage-card .stage-chevron{display:none}
+html.s162 .stage-card[data-expanded="false"]{border-color:var(--line,rgba(255,255,255,.1))}
+html.s162 .stage-card .stage-toggle-label{display:none}
+html.s162,html.s162 body{overflow-x:hidden}
 </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-teal-500/30 selection:text-teal-100">
@@ -585,6 +609,7 @@ html body #pinned-gender-bar div[class*="rounded-lg"]{border-radius:999px!import
       </button>
     </div>
 
+    <div id="stage-pager"><div id="stage-track">
     <!-- =================================================================== -->
     <!-- STAGE 1: TASK CAPTURE & DUAL-TRACK PROFILE (DEFAULT: MAXIMIZED)     -->
     <!-- =================================================================== -->
@@ -1010,6 +1035,7 @@ html body #pinned-gender-bar div[class*="rounded-lg"]{border-radius:999px!import
       </div>
     </section>
 
+    </div></div>
   </main>
 
   <!-- ===================================================================== -->
@@ -1033,6 +1059,15 @@ html body #pinned-gender-bar div[class*="rounded-lg"]{border-radius:999px!import
         <button type="button" data-theme-mode="auto" aria-pressed="false">Auto</button>
         <button type="button" data-theme-mode="light" aria-pressed="false">Light</button>
         <button type="button" data-theme-mode="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+
+    <div class="bg-studio-900 border border-slate-800/90 rounded-2xl p-5 space-y-3" id="anim-card">
+      <h3 class="text-sm font-semibold text-slate-100">Animation</h3>
+      <p class="text-xs text-slate-400">Gentle motion: slow background drift, status dot pulse, card fade-in. Off removes all of it.</p>
+      <div id="anim-seg" role="group" aria-label="Animation">
+        <button type="button" data-anim-mode="on" aria-pressed="true">On</button>
+        <button type="button" data-anim-mode="off" aria-pressed="false">Off</button>
       </div>
     </div>
 
@@ -4838,19 +4873,47 @@ Flagged Error Cluster: ${checkedClustersSummaryFull}`;
   apply();
 })();
 </script>
-<script id="v16-slide">(function(){try{
+<script id="v16-2-js">(function(){try{
 var order=['capture','console','rating'];
+var track=document.getElementById('stage-track');if(!track)return;
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
-function slide(prev,next){try{
-if(!next||prev===next||(rm&&rm.matches))return;
-var a=order.indexOf(prev),b=order.indexOf(next);if(a<0||b<0)return;
-var el=document.getElementById('stage-'+next);if(!el||!el.animate)return;
-var dx=b>a?28:-28;
-el.animate([{transform:'translate3d('+dx+'px,0,0)',opacity:0},{transform:'translate3d(0,0,0)',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
-}catch(e){}}
-var oa=window.activateStage,ot=window.toggleStage;
-if(typeof oa==='function')window.activateStage=function(t,sm){var p=appState.activeStage;var r=oa.apply(this,arguments);slide(p,t);return r};
-if(typeof ot==='function')window.toggleStage=function(st){var c=document.getElementById('stage-'+st);var was=c&&c.getAttribute('data-expanded')==='true';var p=appState.activeStage;var r=ot.apply(this,arguments);if(!was)slide(p,st);return r};
-}catch(e){}})();</script>
+var cur=-1;
+function card(k){return document.getElementById('stage-'+order[k])}
+function setOff(keep){for(var k=0;k<order.length;k++){var c=card(k);if(c)c.classList.toggle('s162-off',keep.indexOf(k)<0)}}
+function tf(i){return i===0?'none':'translate3d('+(-i*100)+'%,0,0)'}
+function go(i){
+ if(i<0||i===cur)return;var prev=cur;cur=i;
+ var reduce=rm&&rm.matches;
+ track.style.transform=tf(i);
+ if(prev<0||reduce||!track.animate){setOff([i]);return}
+ try{window.scrollTo(0,0)}catch(e){}
+ setOff([i,prev]);
+ var done=false;function fin(){if(done)return;done=true;setOff([cur])}
+ try{var a=track.animate([{transform:'translate3d('+(-prev*100)+'%,0,0)'},{transform:'translate3d('+(-i*100)+'%,0,0)'}],{duration:250,easing:'cubic-bezier(.2,.8,.2,1)'});a.onfinish=fin;a.oncancel=fin}catch(e){fin()}
+ setTimeout(fin,400);
+}
+function sync(){try{go(order.indexOf(appState.activeStage))}catch(e){}}
+var ou=window.updateStepperAndBadges;
+if(typeof ou==='function')window.updateStepperAndBadges=function(){var r=ou.apply(this,arguments);sync();return r};
+var oa=window.activateStage;
+if(typeof oa==='function')window.activateStage=function(t,sm){return oa.call(this,t,false)};
+var ot=window.toggleStage;
+if(typeof ot==='function')window.toggleStage=function(st){try{window.activateStage(st,false)}catch(e){return ot.apply(this,arguments)}};
+document.documentElement.classList.add('s162');
+setOff([0]);sync();
+}catch(e){try{document.documentElement.classList.remove('s162')}catch(x){}}})();</script>
+<script id="v16-1-js">(function(){try{
+var h=document.documentElement,K='v16_1_anim';
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+function mode(){var m='on';try{m=localStorage.getItem(K)==='off'?'off':'on'}catch(e){}if(rm&&rm.matches)m='off';return m}
+function apply(){var m=mode();h.setAttribute('data-anim',m);
+Array.prototype.forEach.call(document.querySelectorAll('#anim-seg button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-anim-mode')===(localStorage.getItem(K)==='off'?'off':'on')?'true':'false')})}
+function pause(){try{var p=document.hidden||(typeof appState!=='undefined'&&appState.isRecording);if(p)h.setAttribute('data-anim-pause','1');else h.removeAttribute('data-anim-pause')}catch(e){}}
+apply();pause();
+function wire(){Array.prototype.forEach.call(document.querySelectorAll('#anim-seg button'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-anim-mode'))}catch(e){}apply()})});apply()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+document.addEventListener('visibilitychange',pause);
+setInterval(pause,1000);
+}catch(e){try{document.documentElement.setAttribute('data-anim','off')}catch(x){}}})();</script>
 </body>
 </html>
