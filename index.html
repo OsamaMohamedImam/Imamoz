@@ -367,9 +367,9 @@ html body input[type=checkbox]{accent-color:var(--or)}
 #v12-splash .bar i{background:var(--or)!important;width:100%!important;transform-origin:left;animation:v14load 1.8s ease-out forwards!important}
 @keyframes v14load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
-<style id="v15-8-dark">
+<style id="v15-9-dark">
 html[data-theme="dark"]{--ink:#f1f2f4;--mut:#9c9ca2;--line:rgba(255,255,255,.10);--or2:#ff8a4c;--card:#191919;--lg-edge:rgba(255,255,255,.10);--lg-fill:#191919;color-scheme:dark}
-html[data-theme="dark"] body{background-color:#121212!important;background-image:radial-gradient(560px 620px at 0% 0%,rgba(140,112,116,.55),transparent 78%),radial-gradient(560px 620px at 100% 0%,rgba(58,120,140,.55),transparent 78%)!important;background-repeat:no-repeat!important;background-attachment:scroll!important;color:var(--ink)}
+html[data-theme="dark"] body{background-color:#121212!important;background-image:none!important;color:var(--ink)}
 html[data-theme="dark"] body *{scrollbar-color:#4a4a4e transparent}
 html[data-theme="dark"] body [class*="text-slate-100"],html[data-theme="dark"] body [class*="text-slate-200"],html[data-theme="dark"] body [class*="text-white"]:not(button):not(.rate-btn),html[data-theme="dark"] body h1,html[data-theme="dark"] body h2,html[data-theme="dark"] body h3{color:var(--ink)!important}
 html[data-theme="dark"] body [class*="text-slate-300"]{color:#dcdce0!important}
@@ -436,11 +436,27 @@ html[data-theme="dark"] [style*="color:#1a1c1e"]{color:#eceef1!important}
 html[data-theme="dark"] body .stage-card{border-radius:20px!important}
 html[data-theme="dark"] body #listening-panel button:disabled,html[data-theme="dark"] body button:disabled{background:#2b2b2d!important;color:#8a8a90!important;border-color:transparent!important}
 html[data-theme="dark"] body #fixed-top-chrome header{background:rgba(18,18,18,.82)!important}
+html[data-theme="dark"]::before{content:"";position:fixed;left:0;top:0;right:0;height:100vh;z-index:-1;pointer-events:none;background-image:radial-gradient(560px 620px at 0% 0%,rgba(140,112,116,.55),transparent 78%),radial-gradient(560px 620px at 100% 0%,rgba(58,120,140,.55),transparent 78%);background-repeat:no-repeat;transform:translateZ(0);backface-visibility:hidden}
 #theme-seg{display:flex;gap:6px;flex-wrap:wrap}
 #theme-seg button{min-height:34px;padding:4px 14px!important;font-size:12px}
 html body #theme-seg button[aria-pressed="true"]{border:1.5px solid var(--or)!important;font-weight:700}
 </style>
-<script>(function(){try{var m=localStorage.getItem("v15_7_theme")||"auto";var d=m==="dark"||(m==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script></head>
+<script>(function(){try{var m=localStorage.getItem("v15_7_theme")||"auto";var d=m==="dark"||(m==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script><style id="v15-9-cards">
+html body svg{stroke-linecap:round;stroke-linejoin:round}
+html body [class*="w-7 h-7"][class*="rounded"],html body [class*="w-8 h-8"][class*="rounded"],html body [class*="w-9 h-9"][class*="rounded"],html body [id^="stage-dot-"]{border-radius:50%!important}
+html body #fixed-top-chrome{padding:8px 10px 0;box-shadow:none!important;pointer-events:none}
+html body #fixed-top-chrome>*{pointer-events:auto;border-radius:18px!important;border:1px solid var(--line)!important;margin-bottom:6px;overflow:hidden}
+html body #fixed-top-chrome header{border-radius:18px!important;border-bottom:1px solid var(--line)!important;background:rgba(255,255,255,.96)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #fixed-top-chrome #live-status-hud{border-radius:18px!important;background:#fff!important}
+html body #fixed-top-chrome #pinned-gender-bar{border-radius:18px!important;background:#fff!important;border:1px solid var(--line)!important}
+html[data-theme="dark"] body #fixed-top-chrome header,html[data-theme="dark"] body #fixed-top-chrome #live-status-hud,html[data-theme="dark"] body #fixed-top-chrome #pinned-gender-bar{background:#191919!important}
+html body #fixed-top-chrome #pinned-gender-bar>div{max-width:none}
+html body #fixed-top-chrome::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;background:#fbfbfb;pointer-events:none}
+html[data-theme="dark"] body #fixed-top-chrome::before{background:#121212}
+html body #fixed-top-chrome{padding-bottom:2px;pointer-events:auto}
+html body #fixed-top-chrome #top-model-gender-wrap:not(.needs-attention){border-color:transparent!important;background:transparent!important}
+</style>
+</head>
 <body class="min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-teal-500/30 selection:text-teal-100">
 <div id="v12-splash" aria-hidden="true"><div class="t">S2S</div><div class="by">Made by Osama Imam</div><div class="bar"><i></i></div></div>
 
